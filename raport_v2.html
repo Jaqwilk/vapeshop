@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raport Inwestycyjny: Vape Shop Luboń 2026–2028</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        /* Paleta 60-30-10:
+           60% = #f9fafb / #ffffff — tło strony i kart
+           30% = #0f172a / #1e293b — nagłówki, tekst główny, ciemne elementy
+           10% = #2563eb              — akcent: obramowania, liczby, linki */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ink': '#0f172a',
+                        'ink2': '#1e293b',
+                        'muted': '#64748b',
+                        'accent': '#2563eb',
+                        'accent2': '#1e40af',
+                        'surface': '#f9fafb',
+                        'border': '#e2e8f0',
+                        'r': '#dc2626',
+                        'g': '#16a34a',
+                        'w': '#d97706'
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f9fafb;
+            color: #1e293b;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* === KARTY === */
+        .card {
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 2.5rem;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, .06);
+        }
+
+        /* === NAGŁÓWKI SEKCJI === */
+        .sh {
+            color: #0f172a;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 1.75rem;
+            padding-bottom: .75rem;
+            border-bottom: 2px solid #2563eb;
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            letter-spacing: -.01em;
+        }
+
+        .sh i {
+            color: #2563eb;
+            font-size: 1.1rem;
+        }
+
+        /* === BLOCZKI INFO === */
+        .ib {
+            background: #f0f6ff;
+            border-left: 3px solid #2563eb;
+            padding: 1rem 1.25rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .ib-r {
+            background: #fff5f5;
+            border-left: 3px solid #dc2626;
+            padding: 1rem 1.25rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .ib-g {
+            background: #f0fdf4;
+            border-left: 3px solid #16a34a;
+            padding: 1rem 1.25rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .ib-y {
+            background: #fffbeb;
+            border-left: 3px solid #d97706;
+            padding: 1rem 1.25rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        /* === KPI KARTY === */
+        .kpi {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .kpi-val {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #2563eb;
+            line-height: 1.1;
+        }
+
+        .kpi-lab {
+            font-size: .68rem;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-top: .35rem;
+        }
+
+        /* === WYKRESY === */
+        .ch {
+            position: relative;
+            width: 100%;
+            height: 300px;
+        }
+
+        @media(min-width:768px) {
+            .ch {
+                height: 340px;
+            }
+        }
+
+        /* === MAPA === */
+        #map {
+            height: 440px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* === TABELE === */
+        .trow:hover {
+            background: #f9fafb;
+        }
+
+        /* === BADGE I ETYKIETY RYZYKA === */
+        .badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: #2563eb;
+            padding: .15rem .65rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: .75rem;
+            border: 1px solid #bfdbfe;
+        }
+
+        .risk-c {
+            background: #fce7f3;
+            color: #9d174d;
+            font-weight: 700;
+            border-radius: 4px;
+            padding: .15rem .5rem;
+            font-size: .72rem;
+            letter-spacing: .02em;
+        }
+
+        .risk-h {
+            background: #fee2e2;
+            color: #991b1b;
+            font-weight: 700;
+            border-radius: 4px;
+            padding: .15rem .5rem;
+            font-size: .72rem;
+            letter-spacing: .02em;
+        }
+
+        .risk-m {
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+            border-radius: 4px;
+            padding: .15rem .5rem;
+            font-size: .72rem;
+            letter-spacing: .02em;
+        }
+
+        .risk-l {
+            background: #dcfce7;
+            color: #14532d;
+            font-weight: 700;
+            border-radius: 4px;
+            padding: .15rem .5rem;
+            font-size: .72rem;
+            letter-spacing: .02em;
+        }
+
+        /* === KROKI I NUMERKI === */
+        .step-num {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: .9rem;
+            flex-shrink: 0;
+        }
+
+        /* === KARTY MODELI === */
+        .model-card {
+            background: #fafafa;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: box-shadow .15s, border-color .15s;
+        }
+
+        .model-card:hover {
+            box-shadow: 0 4px 16px rgba(37, 99, 235, .1);
+            border-color: #bfdbfe;
+        }
+
+        /* === DIVIDER SEKCJE === */
+        .section-label {
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #2563eb;
+            margin-bottom: .5rem;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+
+    <!-- HEADER -->
+    <header style="background:#0f172a;color:#fff;padding:5rem 1rem 4rem;border-bottom:3px solid #2563eb">
+        <div class="max-w-7xl mx-auto">
+            <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:1.25rem;color:#93c5fd">
+                <i class="fa-solid fa-chart-bar" style="font-size:.9rem"></i>
+                <span style="font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Pełna
+                    Analiza Inwestycyjna · Horyzont 2026–2028</span>
+            </div>
+            <h1
+                style="font-size:clamp(2rem,5vw,3.25rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.75rem;line-height:1.1">
+                Projekt: Vape Shop Luboń</h1>
+            <p style="font-size:1.05rem;color:#94a3b8;font-weight:400;margin-bottom:.5rem">
+                <i class="fa-solid fa-location-dot" style="color:#2563eb;margin-right:.4rem"></i>52.348991, 16.873972
+                &nbsp;·&nbsp; Północny Luboń / Granica Poznania
+            </p>
+            <p style="max-width:52rem;color:#64748b;font-size:.95rem;line-height:1.7;margin-top:1.25rem">
+                Kompleksowy raport łączący analizę geoprzestrzenną, ścieżki regulacyjne, modele biznesowe, projekcje
+                finansowe i strategie operacyjne dla specjalistycznego sklepu ESD w najkrytyczniejszym roku rynkowym w
+                historii branży vape w Polsce.
+            </p>
+            <!-- KPI Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+                <div
+                    style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:1.25rem;text-align:center">
+                    <div style="font-size:1.6rem;font-weight:800;color:#60a5fa;line-height:1.1">10 800</div>
+                    <div
+                        style="font-size:.68rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-top:.35rem">
+                        Mieszkańcy w zasięgu 800m</div>
+                </div>
+                <div
+                    style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:1.25rem;text-align:center">
+                    <div style="font-size:1.6rem;font-weight:800;color:#60a5fa;line-height:1.1">65 000 PLN</div>
+                    <div
+                        style="font-size:.68rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-top:.35rem">
+                        Całkowity CAPEX</div>
+                </div>
+                <div
+                    style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:1.25rem;text-align:center">
+                    <div style="font-size:1.6rem;font-weight:800;color:#60a5fa;line-height:1.1">Miesiąc 5</div>
+                    <div
+                        style="font-size:.68rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-top:.35rem">
+                        Break-Even (scenariusz bazowy)</div>
+                </div>
+                <div
+                    style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:1.25rem;text-align:center">
+                    <div style="font-size:1.6rem;font-weight:800;color:#60a5fa;line-height:1.1">1,44 zł/ml</div>
+                    <div
+                        style="font-size:.68rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-top:.35rem">
+                        Akcyza na płyny 2026</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-14">
+
+        <!-- SEKCJA 1: GEOPRZESTRZEŃ -->
+        <section class="card">
+            <h3 class="sh"><i class="fa-solid fa-map-location-dot text-bp"></i>1. Analiza Geoprzestrzenna i
+                Demograficzna</h3>
+
+            <p class="text-lg leading-relaxed mb-8">
+                Wskazana lokalizacja to <strong>strategiczny punkt styku</strong> północnego Lubonia z południowymi
+                dzielnicami Poznania (Świerczewo, Dębiec).
+                W promieniu zaledwie 800 metrów pieszo mieszka <strong>~10 800 osób</strong> — kilkukrotnie więcej niż
+                sugerowałoby proste uśrednienie dla całego miasta.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+                <div class="ib">
+                    <div class="font-bold text-bd mb-1"><i class="fa-solid fa-building text-bp mr-2"></i>Zabudowa
+                        osiedlowa</div>
+                    <p class="text-sm text-slate-600">Bloki Osiedla Lubonianka + zabudowa wielorodzinna wzdłuż głównych
+                        arterii. Gęstość: <strong>8 000–10 000 os./km²</strong>. Ogromny potencjał klienta „z bloku".
+                    </p>
+                </div>
+                <div class="ib">
+                    <div class="font-bold text-bd mb-1"><i
+                            class="fa-solid fa-arrows-left-right text-bp mr-2"></i>Transgraniczność</div>
+                    <p class="text-sm text-slate-600">Strefa 800m wchodzi w Poznań (Świerczewo/Dębiec), poszerzając bazę
+                        klientów <strong>poza granice administracyjne</strong> Lubonia.</p>
+                </div>
+                <div class="ib">
+                    <div class="font-bold text-bd mb-1"><i class="fa-solid fa-car text-bp mr-2"></i>Ruch tranzytowy
+                    </div>
+                    <p class="text-sm text-slate-600">Ulice Głogowska i Opłotki — <strong>korek powrotny
+                            16:00–18:30</strong>. Klienci zatrzymują się „po drodze do domu". Min. 2 miejsca parkingowe
+                        to wymóg krytyczny.</p>
+                </div>
+            </div>
+
+            <h4 class="font-bold text-lg text-bd mb-3"><i class="fa-solid fa-map text-bp mr-2"></i>Strefa oddziaływania
+                (800m izochrona piesza)</h4>
+            <div id="map"></div>
+            <p class="text-xs text-slate-500 mt-2 text-center">Interaktywna mapa · Niebieski krąg = 800m strefa piesza ·
+                Czerwony krąg = 3km strefa rowerowa/samochodowa</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mt-10 items-center">
+                <div>
+                    <h4 class="font-bold text-center mb-3">Struktura klientów w strefie oddziaływania</h4>
+                    <div class="ch"><canvas id="catchmentChart"></canvas></div>
+                </div>
+                <div class="space-y-4">
+                    <div class="border-l-4 border-bp pl-4">
+                        <h5 class="font-bold text-bd">Klient osiedlowy (60%)</h5>
+                        <p class="text-sm text-bm mt-1">Mieszkaniec bloków, kupuje regularnie. Zapewnia stabilny,
+                            „automatyczny" obrót na materiałach eksploatacyjnych (grzałki, kartridże, longfille).</p>
+                    </div>
+                    <div class="border-l-4 border-bs pl-4">
+                        <h5 class="font-bold text-bd">Tranzyt z Poznania (25%)</h5>
+                        <p class="text-sm text-bm mt-1">Zatrzymuje się po drodze do domu. Duże koszyki zakupowe, często
+                            zakupy cotygodniowe. Kluczowe: parking i godziny do 20:00.</p>
+                    </div>
+                    <div class="border-l-4 border-c4 pl-4">
+                        <h5 class="font-bold text-bd">Okoliczne dzielnice (15%)</h5>
+                        <p class="text-sm text-bm mt-1">Klienci z centrum Lubonia i dalszych części Świerczewa —
+                            przyciągani lepszą obsługą i asortymentem niż w lokalnych sklepach.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 2: RYNEK POLSKA -->
+        <section class="card">
+            <h3 class="sh"><i class="fa-solid fa-chart-line text-bp"></i>2. Stan Rynku Vape w Polsce 2026</h3>
+
+            <p class="text-lg leading-relaxed mb-8">
+                Polski rynek przechodzi <strong>największą transformację w historii</strong>. Drastyczne podwyżki akcyzy
+                i nowe przepisy unijne (TPD3)
+                eliminują słabe podmioty i premiują dobrze przygotowanych operatorów. To trudny, ale możliwy do wygrania
+                rynek.
+            </p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+                <div class="kpi">
+                    <div class="kpi-val">1 500–1 800</div>
+                    <div class="kpi-lab">Sklepów vape w PL (2024)</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-val text-danger">-15–20%</div>
+                    <div class="kpi-lab">Prognozowany spadek do końca 2026</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-val">35–50k PLN</div>
+                    <div class="kpi-lab">Średni obrót/mc (mniejsze miasto)</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-val text-ok">+∞</div>
+                    <div class="kpi-lab">Sprzedaż online: zakazana prawnie</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div>
+                    <h4 class="font-bold text-center mb-3">Trend liczby sklepów vape w Polsce</h4>
+                    <div class="ch"><canvas id="shopTrendChart"></canvas></div>
+                    <p class="text-xs text-slate-500 text-center mt-2">*2026–2028 to prognoza na podstawie harmonogramu
+                        akcyzy i ustawy</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-center mb-3">Zmiana struktury rynku: przed i po akcyzie</h4>
+                    <div class="ch"><canvas id="marketShiftChart"></canvas></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <div class="model-card">
+                    <i class="fa-solid fa-ban text-danger text-3xl mb-3 block"></i>
+                    <h5 class="font-bold text-bd mb-2">Jednorazówki: produkt martwy</h5>
+                    <p class="text-sm text-slate-600">Akcyza 40 PLN na urządzenie + 1,44 PLN/ml na płyn = cena
+                        detaliczna 100–150 PLN za jednorazówkę. Klient odrzuca, szara strefa rośnie. <strong>Całkowita
+                            eliminacja z asortymentu.</strong></p>
+                </div>
+                <div class="model-card">
+                    <i class="fa-solid fa-arrow-trend-up text-ok text-3xl mb-3 block"></i>
+                    <h5 class="font-bold text-bd mb-2">Longfille: nowa kotwica rynku</h5>
+                    <p class="text-sm text-slate-600">Aromat 10ml w butelce 60ml + baza + shot. Klient finalnie płaci
+                        ułamek ceny gotowego liquidu. Sprzedaż longfilli w PL rośnie o <strong>40–60% r/r</strong> po
+                        każdej podwyżce akcyzy.</p>
+                </div>
+                <div class="model-card">
+                    <i class="fa-solid fa-store-slash text-warn text-3xl mb-3 block"></i>
+                    <h5 class="font-bold text-bd mb-2">E-commerce: totalny zakaz</h5>
+                    <p class="text-sm text-slate-600">Polska zakazała sprzedaży ESD przez internet — także sprzętu i
+                        płynów beznikotynowych. <strong>Cały ruch przenosi się do sklepów stacjonarnych.</strong> To
+                        ogromna szansa dla B&M.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 3: REGULACJE I AKCYZA -->
+        <section class="card">
+            <h3 class="sh"><i class="fa-solid fa-scale-balanced text-bp"></i>3. Prawo i Akcyza 2026–2028: Co Musisz
+                Wiedzieć</h3>
+
+            <p class="text-lg leading-relaxed mb-8">
+                To <strong>największe zagrożenie i jednocześnie szansa</strong> w tym biznesie. Kto zrozumie przepisy i
+                dobrze ułoży asortyment,
+                wyprzedzi konkurencję. Kto zignoruje — zamknie się w rok.
+            </p>
+
+            <h4 class="font-bold text-xl mb-4"><i class="fa-solid fa-receipt text-bp mr-2"></i>Harmonogram akcyzy na
+                płyny do e-papierosów</h4>
+            <div class="ch mb-10"><canvas id="exciseChart"></canvas></div>
+
+            <!-- Tabela akcyzy -->
+            <div class="border border-slate-200 rounded-lg overflow-hidden mb-8">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4">
+                    <h4 class="font-bold text-bd"><i class="fa-solid fa-table text-bp mr-2"></i>Wpływ akcyzy na
+                        poszczególne kategorie produktów</h4>
+                </div>
+                <div class="bg-white px-4 py-2">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs text-slate-400 uppercase border-b border-slate-100">
+                            <tr>
+                                <th class="py-3 w-1/4">Kategoria</th>
+                                <th class="py-3">Akcyza 2025</th>
+                                <th class="py-3">Akcyza 2026</th>
+                                <th class="py-3">Akcyza 2027</th>
+                                <th class="py-3">Skutek dla sklepu</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-600">
+                            <tr class="border-b border-slate-50 trow">
+                                <td class="py-3 font-semibold text-bd">Płyny z nikotyną</td>
+                                <td class="py-3">0,96 zł/ml</td>
+                                <td class="py-3 font-bold text-danger">1,44 zł/ml <span class="text-xs">(+50%)</span>
+                                </td>
+                                <td class="py-3">1,80 zł/ml</td>
+                                <td class="py-3 text-xs">Butelka 30ml: +43 PLN akcyzy. Eliminacja gotowych liquidów.
+                                </td>
+                            </tr>
+                            <tr class="border-b border-slate-50 trow">
+                                <td class="py-3 font-semibold text-bd">Shoty nikotynowe 10ml</td>
+                                <td class="py-3">0,96 zł/ml</td>
+                                <td class="py-3 font-bold text-warn">1,44 zł/ml</td>
+                                <td class="py-3">1,80 zł/ml</td>
+                                <td class="py-3 text-xs">Cena detaliczna shota: 20–28 PLN. Niska elastyczność popytu.
+                                </td>
+                            </tr>
+                            <tr class="border-b border-slate-50 trow">
+                                <td class="py-3 font-semibold text-bd">Jednorazowe ESD</td>
+                                <td class="py-3">~40 PLN/szt.</td>
+                                <td class="py-3 font-bold text-danger">40 PLN/szt. + płyn</td>
+                                <td class="py-3">Planowany zakaz</td>
+                                <td class="py-3 text-xs text-danger font-bold">Cena &gt;100 PLN. Wycofać natychmiast.
+                                </td>
+                            </tr>
+                            <tr class="border-b border-slate-50 trow">
+                                <td class="py-3 font-semibold text-bd">Sprzęt (pod, mod)</td>
+                                <td class="py-3">40 PLN/szt.</td>
+                                <td class="py-3">40 PLN/szt.</td>
+                                <td class="py-3">Bez zmiany</td>
+                                <td class="py-3 text-xs">Stały koszt, opłacalny jako „platforma" dla klienta
+                                    wielorazowego.</td>
+                            </tr>
+                            <tr class="trow">
+                                <td class="py-3 font-semibold text-ok font-bold">Longfille (aromaty)</td>
+                                <td class="py-3 text-ok font-bold">Brak akcyzy</td>
+                                <td class="py-3 text-ok font-bold">Interpretacje KAS</td>
+                                <td class="py-3 text-warn">Ryzyko regulacji</td>
+                                <td class="py-3 text-xs font-bold text-ok">Główna dźwignia marżowa. Kluczowy produkt.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Zakazy reklamowe -->
+            <h4 class="font-bold text-xl mb-4"><i class="fa-solid fa-ban text-danger mr-2"></i>Mapa Zakazów: Co Wolno,
+                Czego Nie Wolno</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h5 class="font-semibold text-ok mb-2"><i class="fa-solid fa-circle-check mr-1"></i>MOŻNA
+                        (legalnie):</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-ok mt-1"></i><span>Profil Google Moja
+                                Firma: zdjęcia wnętrza, godziny, adres</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-ok mt-1"></i><span>Sklep internetowy
+                                jako <strong>katalog Click&amp;Collect</strong> (zakup w sklepie, odbiór na
+                                miejscu)</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-ok mt-1"></i><span>Zamknięte grupy
+                                Discord/Messenger dla zarejestrowanych dorosłych</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-ok mt-1"></i><span>Warsztaty edukacyjne
+                                o bezpiecznej eksploatacji sprzętu</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-check text-ok mt-1"></i><span>Program serwisowy
+                                (karta „serwisowa" zamiast lojalnościowej)</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-semibold text-danger mb-2"><i class="fa-solid fa-circle-xmark mr-1"></i>ZAKAZ (grozi
+                        karą do 200 000 PLN):</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex gap-2"><i class="fa-solid fa-xmark text-danger mt-1"></i><span>Zdjęcia produktów
+                                na publicznym Facebooku/Instagramie</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-xmark text-danger mt-1"></i><span>Jakikolwiek napis
+                                promocyjny w witrynie sklepu</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-xmark text-danger mt-1"></i><span>Sprzedaż ESD
+                                (nawet beznikotynowych) osobom poniżej 18 lat</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-xmark text-danger mt-1"></i><span>Sprzedaż przez
+                                internet (e-commerce, Allegro)</span></li>
+                        <li class="flex gap-2"><i class="fa-solid fa-xmark text-danger mt-1"></i><span>Ekspozycja
+                                produktów widoczna z zewnątrz sklepu</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="ib-r mt-6">
+                <strong><i class="fa-solid fa-triangle-exclamation mr-2"></i>TPD3 w Polsce:</strong> Dyrektywa UE
+                wchodzi w życie etapowo od 2026 roku. Planowany zakaz: aromatyzowanych wkładów do podgrzewaczy (styczeń
+                2026), jednorazowych ESD (2027). Sklepy oparte na longfillach i sprzęcie wielorazowym są <strong>odporne
+                    na TPD3</strong>.
+            </div>
+        </section>
+
+        <!-- SEKCJA 4: KONKURENCJA -->
+        <section class="card">
+            <h3 class="sh"><i class="fa-solid fa-chess text-bp"></i>4. Analiza Konkurencji w Rejonie Luboń–Południe</h3>
+            <p class="text-lg leading-relaxed mb-8">Rynek lokalny jest <strong>rozproszony i niedojrzały</strong>.
+                Większość istniejących punktów działa w przestarzałym modelu — brak doradztwa, chaotyczny asortyment.
+                Zidentyfikowano <strong>dwóch bezpośrednich konkurentów lokalnych</strong>: <strong>Liquider</strong> w
+                CH Pajo (Żabikowska 66)
+                oraz <strong>Sklep Fog</strong> w Intermarché Luboń. Fog działa wewnątrz hipermarketu — wysoki footfall,
+                ale impulsowe zakupy bez doradztwa. To wyraźna słabość, którą ekspert może wykorzystać.</p>
+
+            <div class="border border-slate-200 rounded-lg overflow-hidden mb-8">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4">
+                    <h4 class="font-bold text-bd">Mapa konkurencji: zasięg 5km od lokalizacji inwestycji</h4>
+                </div>
+                <div class="bg-white px-4 py-2 overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs text-slate-400 uppercase border-b border-slate-100">
+                            <tr>
+                                <th class="py-3">Podmiot</th>
+                                <th class="py-3">Lokalizacja</th>
+                                <th class="py-3">Zagrożenie</th>
+                                <th class="py-3">Słabe strony</th>
+                                <th class="py-3">Nasza przewaga</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-600">
+                            <tr class="border-b border-slate-50 trow">
+                                <td class="py-3 font-semibold text-bd">Liquider (CH Pajo)</td>
+                                <td class="py-3">Żabikowska 66, ~1,5km</td>
+                                <td class="py-3"><span class="risk-h">WYSOKIE</span></td>
+                                <td class="py-3 text-xs">Wymaga wejścia do galerii. Parking stresujący. Generyczny mix
+                                    produktów.</td>
+                                <td class="py-3 text-xs">Szybszy dostęp, parking „podjazd", serwis na miejscu,
+                                    ekspertyza longfill.</td>
+                            </tr>
+                            <tr class="border-b border-slate-50 trow" style="background:#fffbeb">
+                                <td class="py-3 font-semibold text-bd"><i class="fa-solid fa-smog text-warn mr-1"></i>
+                                    Fog (Intermarché)</td>
+                                <td class="py-3">Żabikowska 53B, ~1,2km</td>
+                                <td class="py-3"><span class="risk-h">WYSOKIE</span></td>
+                                <td class="py-3 text-xs">Klient kupuje impulsowo „przy zakupach". Ograniczony
+                                    asortyment. Brak doradztwa. Godziny = godziny hipermarketu. ~180m od Liquider.</td>
+                                <td class="py-3 text-xs">Specjalizacja, serwis, pełny longfill. Kto szuka konkretnego
+                                    sprzętu lub porady — ominie Fog i trafi do specjalisty.</td>
+                            </tr>
+                            <tr class="border-b border-slate-50 trow">
+                                <td class="py-3 font-semibold text-bd">Vape Mate (Górczyn)</td>
+                                <td class="py-3">Zgoda 25a Poznań, ~3km</td>
+                                <td class="py-3"><span class="risk-m">ŚREDNIE</span></td>
+                                <td class="py-3 text-xs">Poznań = odległy, korki. Klient wolałby coś bliżej domu.</td>
+                                <td class="py-3 text-xs">Jesteśmy „po drodze" do domu dla mieszkańców Lubonia.</td>
+                            </tr>
+                            <tr class="border-b border-slate-50 trow">
+                                <td class="py-3 font-semibold text-bd">Żabka / Orlen</td>
+                                <td class="py-3">Wiele lokalizacji w okolicy</td>
+                                <td class="py-3"><span class="risk-l">NISKIE</span></td>
+                                <td class="py-3 text-xs">Tylko jednorazówki i systemy zamknięte po absurdalnych cenach.
+                                    Zero wiedzy u personelu.</td>
+                                <td class="py-3 text-xs">Systemy otwarte 5× tańsze w użytkowaniu. Klient to przeliczy.
+                                </td>
+                            </tr>
+                            <tr class="trow">
+                                <td class="py-3 font-semibold text-bd">Sklepy online (Allegro)</td>
+                                <td class="py-3">Internet</td>
+                                <td class="py-3"><span class="risk-l">BRAK</span></td>
+                                <td class="py-3 text-xs">Zakazane prawnie. Nie mogą sprzedawać ESD na odległość.</td>
+                                <td class="py-3 text-xs">Monopol prawny dla sklepów stacjonarnych. Najlepsza wiadomość
+                                    roku.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <h4 class="font-bold text-center mb-3">Ocena siły konkurentów (1–10)</h4>
+                    <div class="ch"><canvas id="compChart"></canvas></div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Luki rynkowe do zagospodarowania:</h4>
+                    <div class="space-y-3">
+                        <div class="flex gap-3 items-start p-3 bg-slate-50 rounded border border-slate-200">
+                            <span class="step-num text-sm">1</span>
+                            <div><strong class="text-bd">Brak doradztwa technicznego</strong>
+                                <p class="text-sm text-bm mt-1">Żaden lokalny sklep nie oferuje prawdziwego wsparcia
+                                    przy wyborze i obsłudze sprzętu. Klient sam musi się uczyć — lub przyjdzie do
+                                    Ciebie.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start p-3 bg-slate-50 rounded border border-slate-200">
+                            <span class="step-num text-sm">2</span>
+                            <div><strong class="text-bd">Brak serwisu sprzętowego</strong>
+                                <p class="text-sm text-bm mt-1">Naprawa cewek, czyszczenie, wymiana szkła — usługi
+                                    których nikt w promieniu 5km nie oferuje. Marża 90%+.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start p-3 bg-slate-50 rounded border border-slate-200">
+                            <span class="step-num text-sm">3</span>
+                            <div><strong class="text-bd">Godziny 16:30–20:00</strong>
+                                <p class="text-sm text-bm mt-1">Konkurenci zamykają się o 18:00–19:00. Okno powrotu z
+                                    Poznania to szczyt ruchu — i jest niezagospodarowane.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <!-- SEKCJA 5: MODELE BIZNESOWE -->
+    <section class="card" style="margin-left:1rem;margin-right:1rem;max-width:none" class="max-w-7xl mx-auto">
+        <h3 class="sh"><i class="fa-solid fa-sitemap text-bp"></i>5. Modele Biznesowe: 5 Dróg do Zysku</h3>
+        <p class="text-lg leading-relaxed mb-8">Sklep nie musi działać tylko jako punkt sprzedaży. Oto pięć modeli —
+            każdy generuje dodatkowy przychód bez naruszania zakazów reklamowych.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mb-10">
+            <div class="model-card border-l-4 border-bp">
+                <div class="flex items-center gap-3 mb-3"><i class="fa-solid fa-store text-bp text-2xl"></i>
+                    <h5 class="font-bold text-bd text-lg">Model 1: Detaliczny B&M</h5>
+                </div>
+                <p class="text-sm text-slate-600 mb-3">Klasyczny sklep stacjonarny. Longfille + sprzęt + grzałki.
+                    Podstawa całego biznesu. <strong>Break-even: miesiąc 5.</strong></p>
+                <div class="flex justify-between text-xs text-bm"><span>Udział w przychodach:</span><span
+                        class="font-bold text-bp">75%</span></div>
+            </div>
+            <div class="model-card border-l-4 border-bs">
+                <div class="flex items-center gap-3 mb-3"><i class="fa-solid fa-computer text-bs text-2xl"></i>
+                    <h5 class="font-bold text-bd text-lg">Model 2: Click &amp; Collect</h5>
+                </div>
+                <p class="text-sm text-slate-600 mb-3">Strona internetowa jako katalog. Klient rezerwuje online, odbiera
+                    w sklepie (z weryfikacją wieku). Legalny obieg SEO. <strong>Koszt uruchomienia: ~3 000 PLN.</strong>
+                </p>
+                <div class="flex justify-between text-xs text-bm"><span>Dodatkowy ruch:</span><span
+                        class="font-bold text-bs">+15–20%</span></div>
+            </div>
+            <div class="model-card border-l-4 border-c3">
+                <div class="flex items-center gap-3 mb-3"><i
+                        class="fa-solid fa-screwdriver-wrench text-c3 text-2xl"></i>
+                    <h5 class="font-bold text-bd text-lg">Model 3: Serwis Sprzętu</h5>
+                </div>
+                <p class="text-sm text-slate-600 mb-3">Czyszczenie, naprawa, wymiana grzałek. Materiały: 2–3 PLN.
+                    Usługa: 30–40 PLN. <strong>Marża: ~92%.</strong> Czas: 15 min.</p>
+                <div class="flex justify-between text-xs text-bm"><span>Potencjał dodatkowy:</span><span
+                        class="font-bold" style="color:#0ea5e9">3 000–6 000 PLN/mc</span></div>
+            </div>
+            <div class="model-card border-l-4 border-c4">
+                <div class="flex items-center gap-3 mb-3"><i class="fa-solid fa-chalkboard-user text-c4 text-2xl"></i>
+                    <h5 class="font-bold text-bd text-lg">Model 4: Warsztaty DIY</h5>
+                </div>
+                <p class="text-sm text-slate-600 mb-3">„Warsztaty eksploatacji urządzeń" — edukacja w formie eventu
+                    wieczornego. Legalny, buduje mocną więź z klientem i retencję. Bilet: 30–50 PLN.</p>
+                <div class="flex justify-between text-xs text-bm"><span>Retencja klienta:</span><span
+                        class="font-bold text-c4">ekstremalnie wysoka</span></div>
+            </div>
+            <div class="model-card border-l-4 border-c5">
+                <div class="flex items-center gap-3 mb-3"><i
+                        class="fa-solid fa-network-wired text-slate-400 text-2xl"></i>
+                    <h5 class="font-bold text-bd text-lg">Model 5: Ekspansja (Rok 2–3)</h5>
+                </div>
+                <p class="text-sm text-slate-600 mb-3">Drugi punkt na Ratajach (Poznań) lub franczyza. Warunek: pełny
+                    zwrot CAPEX + 40 000 PLN rezerwy. <strong>Moment: ~16–18 miesiąc.</strong></p>
+                <div class="flex justify-between text-xs text-bm"><span>Wycena biznesu po 3 latach:</span><span
+                        class="font-bold text-slate-500">420–540k PLN</span></div>
+            </div>
+        </div>
+
+        <!-- Marże per kategoria -->
+        <h4 class="font-bold text-xl mb-4"><i class="fa-solid fa-percent text-bp mr-2"></i>Marżowość produktów po
+            akcyzie 2026</h4>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div class="ch"><canvas id="marginChart"></canvas></div>
+            <div class="space-y-3 py-2">
+                <div class="flex justify-between items-center p-3 rounded bg-blue-900 text-white"><span
+                        class="font-semibold text-sm">Longfille / Aromaty</span>
+                    <div class="text-right"><span class="text-xl font-bold">55–60%</span><span
+                            class="text-xs ml-2">marży brutto</span></div>
+                </div>
+                <div class="flex justify-between items-center p-3 rounded bg-slate-50 border border-slate-200"><span
+                        class="font-semibold text-sm text-bd">Materiały eksploat. (grzałki)</span>
+                    <div class="text-right"><span class="text-xl font-bold text-bp">55–65%</span><span
+                            class="text-xs ml-2 text-bm">marży brutto</span></div>
+                </div>
+                <div class="flex justify-between items-center p-3 rounded bg-slate-50 border border-slate-200"><span
+                        class="font-semibold text-sm text-bd">Sprzęt (pod systems)</span>
+                    <div class="text-right"><span class="text-xl font-bold text-bp">30–35%</span><span
+                            class="text-xs ml-2 text-bm">marży brutto</span></div>
+                </div>
+                <div class="flex justify-between items-center p-3 rounded bg-slate-50 border border-slate-200"><span
+                        class="font-semibold text-sm text-bd">Bazy i shoty nikotynowe</span>
+                    <div class="text-right"><span class="text-xl font-bold text-warn">15–25%</span><span
+                            class="text-xs ml-2 text-bm">marży brutto</span></div>
+                </div>
+                <div class="flex justify-between items-center p-3 rounded bg-red-50 border border-red-200"><span
+                        class="font-semibold text-sm text-danger">Jednorazówki ESD</span>
+                    <div class="text-right"><span class="text-xl font-bold text-danger">NIEOPŁACALNE</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCJA 6: ZATOWAROWANIE -->
+    <section class="card">
+        <h3 class="sh"><i class="fa-solid fa-boxes-stacked text-bp"></i>6. Zatowarowanie Startowe: 35 000 PLN</h3>
+        <p class="text-lg leading-relaxed mb-6">Każda złotówka musi pracować. Poniżej: chirurgiczny podział budżetu z
+            uwzględnieniem akcyzy 2026 i realnych cen hurtowych od polskich dystrybutorów (CK Complex, VCP,
+            Chemnovatic).</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10">
+            <div>
+                <h4 class="font-bold text-center mb-3">Alokacja zatowarowania</h4>
+                <div class="ch"><canvas id="invChart"></canvas></div>
+            </div>
+            <div class="space-y-3 pt-4">
+                <div class="flex justify-between items-center p-4 rounded" style="background:#1e3a8a;color:#fff">
+                    <div>
+                        <div class="font-bold">Longfille (koncentraty)</div>
+                        <div class="text-xs" style="color:#93c5fd">Los Aromatos, Dark Line, Dillon's, Mono</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-extrabold">14 000 PLN</div>
+                        <div class="text-xs" style="color:#93c5fd">40%</div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center p-4 rounded" style="background:#2563eb;color:#fff">
+                    <div>
+                        <div class="font-bold">Sprzęt (Open Pod)</div>
+                        <div class="text-xs" style="color:#bfdbfe">OXVA Xlim, Vaporesso XROS 4, Lost Vape Ursa</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-extrabold">10 000 PLN</div>
+                        <div class="text-xs" style="color:#bfdbfe">28,5%</div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center p-4 rounded" style="background:#dbeafe;color:#1e3a8a">
+                    <div>
+                        <div class="font-bold">Materiały Eksploatacyjne</div>
+                        <div class="text-xs text-slate-600">Wkłady OXVA V3, Grzałki XROS, PnP</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-extrabold">6 000 PLN</div>
+                        <div class="text-xs text-slate-500">17%</div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center p-4 rounded" style="background:#eff6ff;color:#1e3a8a">
+                    <div>
+                        <div class="font-bold">Bazy i Shoty</div>
+                        <div class="text-xs text-slate-600">Chemnovatic, VPG Pro — z uwzględnieniem akcyzy</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-extrabold">3 000 PLN</div>
+                        <div class="text-xs text-slate-500">8,5%</div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center p-4 rounded"
+                    style="background:#f8fafc;color:#1e293b;border:1px solid #e2e8f0">
+                    <div>
+                        <div class="font-bold">Jednorazówki (rezerwa)</div>
+                        <div class="text-xs text-slate-500">~65 szt. SKE Crystal — tylko stok awaryjny</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-extrabold">2 000 PLN</div>
+                        <div class="text-xs text-slate-500">6%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CAPEX pełny -->
+        <div class="border border-slate-200 rounded-lg overflow-hidden">
+            <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+                <div>
+                    <h4 class="font-bold text-bd"><i class="fa-solid fa-rocket text-bp mr-2"></i>Pełne koszty
+                        uruchomienia (CAPEX Day Zero)</h4>
+                </div>
+                <span class="text-xl font-extrabold text-bd">65 000 PLN</span>
+            </div>
+            <div class="bg-white px-4 py-2">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-slate-400 uppercase border-b border-slate-100">
+                        <tr>
+                            <th class="py-3">Pozycja</th>
+                            <th class="py-3">Szczegóły</th>
+                            <th class="py-3 text-right">Kwota</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-slate-600">
+                        <tr class="border-b border-slate-50 trow">
+                            <td class="py-3 font-semibold text-bd"><i class="fa-solid fa-key text-bs w-5"></i> Wynajem i
+                                kaucja</td>
+                            <td class="py-3 text-xs">Kaucja 2× czynsz (~7 000) + pierwszy miesiąc z góry (~3 500)</td>
+                            <td class="py-3 text-right font-bold text-bd">10 500 PLN</td>
+                        </tr>
+                        <tr class="border-b border-slate-50 trow">
+                            <td class="py-3 font-semibold text-bd"><i class="fa-solid fa-hammer text-bs w-5"></i>
+                                Adaptacja i meble</td>
+                            <td class="py-3 text-xs">Regały, witryny szklane, lada, oświetlenie LED, system monitoringu
+                            </td>
+                            <td class="py-3 text-right font-bold text-bd">12 000 PLN</td>
+                        </tr>
+                        <tr class="border-b border-slate-50 trow">
+                            <td class="py-3 font-semibold text-bd"><i class="fa-solid fa-desktop text-bs w-5"></i>
+                                Infrastruktura IT/POS</td>
+                            <td class="py-3 text-xs">Kasa fiskalna online, terminal płatniczy, skaner, PC,
+                                oprogramowanie (Subiekt)</td>
+                            <td class="py-3 text-right font-bold text-bd">4 000 PLN</td>
+                        </tr>
+                        <tr class="border-b border-slate-50 trow">
+                            <td class="py-3 font-semibold text-bd"><i
+                                    class="fa-solid fa-file-signature text-bs w-5"></i> Branding i prawo</td>
+                            <td class="py-3 text-xs">Folia witrynowa, kaseton, BDO, księgowość otwarciowa, oznakowanie
+                                prawne</td>
+                            <td class="py-3 text-right font-bold text-bd">3 500 PLN</td>
+                        </tr>
+                        <tr class="bg-blue-50">
+                            <td class="py-3 font-bold text-bp"><i class="fa-solid fa-boxes-stacked text-bp w-5"></i>
+                                Zatowarowanie</td>
+                            <td class="py-3 text-xs font-semibold">Pełny stok szczegółowo opisany powyżej</td>
+                            <td class="py-3 text-right font-extrabold text-bp">35 000 PLN</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCJA 7: FINANSE - 3 SCENARIUSZE -->
+    <section class="card">
+        <h3 class="sh"><i class="fa-solid fa-chart-column text-bp"></i>7. Projekcje Finansowe: 3 Scenariusze na 36
+            Miesięcy</h3>
+
+        <!-- OPEX -->
+        <div class="ib mb-8">
+            <h4 class="font-bold text-xl text-bd mb-4">Miesięczne koszty operacyjne (OPEX)</h4>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="kpi">
+                    <div class="kpi-val">~3 500 PLN</div>
+                    <div class="kpi-lab">Czynsz / Media</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-val">~8 200 PLN</div>
+                    <div class="kpi-lab">Kadra (2 osoby)</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-val">~2 000 PLN</div>
+                    <div class="kpi-lab">ZUS / Księgowość</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-val font-bold text-bd">13 700 PLN</div>
+                    <div class="kpi-lab">Stałe koszty łącznie</div>
+                </div>
+            </div>
+            <p class="text-sm text-slate-600 mt-3 text-center">+ COGS (koszt zakupionego towaru): ~45–55% od obrotu.
+                Przy 30 000 PLN obrotu → COGS ≈ 15 000 PLN.</p>
+        </div>
+
+        <!-- Break-even kalkulator -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-red-50 border border-red-200 rounded-lg p-5 text-center">
+                <div class="text-xs font-bold uppercase text-danger tracking-wide mb-2">Scenariusz Pesymistyczny</div>
+                <div class="text-3xl font-extrabold text-danger mb-1">NIE MA</div>
+                <div class="text-sm text-red-700">break-even w rozsądnym czasie</div>
+                <div class="text-xs text-red-600 mt-3">Obrót utknął &lt;18 000 PLN/mc przez 6+ mc. Zamknięcie w miesiącu
+                    9–10.</div>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-5 text-center">
+                <div class="text-xs font-bold uppercase text-bp tracking-wide mb-2">Scenariusz Bazowy</div>
+                <div class="text-3xl font-extrabold text-bp mb-1">Miesiąc 5</div>
+                <div class="text-sm text-blue-700">break-even operacyjny</div>
+                <div class="text-xs text-blue-600 mt-3">Obrót 31 000+ PLN/mc. Zwrot CAPEX w miesiącu 16. ROI 3 lat:
+                    &gt;400%.</div>
+            </div>
+            <div class="bg-green-50 border border-green-200 rounded-lg p-5 text-center">
+                <div class="text-xs font-bold uppercase text-ok tracking-wide mb-2">Scenariusz Optymistyczny</div>
+                <div class="text-3xl font-extrabold text-ok mb-1">Miesiąc 3</div>
+                <div class="text-sm text-green-700">break-even operacyjny</div>
+                <div class="text-xs text-green-600 mt-3">Obrót 60 000+ PLN/mc do mc 12. Ekspansja w mc 14. Wartość
+                    firmy: 420–540k PLN po 3 latach.</div>
+            </div>
+        </div>
+
+        <h4 class="font-bold text-lg mb-4 text-center">Projekcja 36-miesięczna: 3 scenariusze (obrót miesięczny w PLN)
+        </h4>
+        <div class="ch" style="height:420px"><canvas id="projChart"></canvas></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mt-10">
+            <div>
+                <h4 class="font-bold text-center mb-3">Ile transakcji dziennie potrzeba?</h4>
+                <div class="ch"><canvas id="dailyTxChart"></canvas></div>
+                <p class="text-xs text-slate-500 text-center mt-2">Założenie: 26 dni roboczych/mc, średni koszyk 65 PLN
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-center mb-3">Skumulowany Cashflow (scenariusz bazowy)</h4>
+                <div class="ch"><canvas id="cashflowChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- LTV klienta -->
+        <h4 class="font-bold text-xl mt-10 mb-4"><i class="fa-solid fa-user-clock text-bp mr-2"></i>Wartość klienta w
+            czasie (LTV)</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-slate-50 border border-slate-200 rounded p-5">
+                <h5 class="font-bold text-bd mb-2">Rekonwertowany palacz (typ podowy)</h5>
+                <ul class="text-sm text-slate-600 space-y-1">
+                    <li>• Wizyta ~1× na tydzień, koszyk 70–100 PLN</li>
+                    <li>• Marża brutto ze sklepu: 30–45 PLN / wizyta</li>
+                    <li>• <strong class="text-bp">LTV roczny: 1 500–2 300 PLN czystej marży</strong></li>
+                    <li>• CAC: kilkanaście PLN (organiczny). Zwrot z 1. transakcji.</li>
+                </ul>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded p-5">
+                <h5 class="font-bold text-bd mb-2">Zaawansowany użytkownik (builder)</h5>
+                <ul class="text-sm text-slate-600 space-y-1">
+                    <li>• Wizyta ~1× na miesiąc, koszyk 200–350 PLN</li>
+                    <li>• Marża brutto: 60–120 PLN / wizyta</li>
+                    <li>• <strong class="text-bp">LTV roczny: 720–1 440 PLN czystej marży</strong></li>
+                    <li>• Wymaga niszowego, trudno dostępnego asortymentu.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCJA 8: PROFIL KLIENTA -->
+    <section class="card">
+        <h3 class="sh"><i class="fa-solid fa-users text-bp"></i>8. Profil Polskiego Vapera 2026</h3>
+        <p class="text-lg leading-relaxed mb-8">Po zaostrzeniu przepisów zniknęła z legalnego rynku najmłodsza grupa
+            (nastolatki). Zostaje dojrzały, lojalny klient — znacznie łatwiejszy do zatrzymania.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div>
+                <h4 class="font-bold text-center mb-3">Grupy wiekowe vaperów w Polsce (2026)</h4>
+                <div class="ch"><canvas id="ageChart"></canvas></div>
+            </div>
+            <div class="space-y-4">
+                <div class="p-4 bg-slate-50 border-l-4 border-bp rounded">
+                    <h5 class="font-bold text-bd mb-1">Motywacja: ucieczka od kosztów papierosów</h5>
+                    <p class="text-sm text-bm">Paczka papierosów 2026: 20–25 PLN. Koszty miesięczne palacza: 600–750
+                        PLN. Przy systemie pod + longfill: <strong>150–200 PLN/mc</strong>. Argument sprzedażowy numer
+                        jeden.</p>
+                </div>
+                <div class="p-4 bg-slate-50 border-l-4 border-bs rounded">
+                    <h5 class="font-bold text-bd mb-1">Płeć: powoli się wyrównuje</h5>
+                    <p class="text-sm text-bm">Miniaturyzacja sprzętu przyciągnęła kobiety. Szacunkowy rozkład: ~55% M /
+                        45% K. Estetyczny i czysty lokal jest warunkiem zatrzymania kobiecej grupy klientów.</p>
+                </div>
+                <div class="p-4 bg-slate-50 border-l-4 border-c3 rounded">
+                    <h5 class="font-bold text-bd mb-1">Luboń: pracownicy + mieszkańcy bloków</h5>
+                    <p class="text-sm text-bm">Dwudzielny profil: <strong>pracownicy fizyczni</strong> (wrażliwi na
+                        cenę, kupują częściej, tanio) + <strong>młoda klasa średnia</strong> (nowa deweloperka, kupuje
+                        rzadziej ale drożej). Oba segmenty są opłacalne.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCJA 9: KADRA -->
+    <section class="card">
+        <h3 class="sh"><i class="fa-solid fa-users-gear text-bp"></i>9. Model Kadrowy: Pełna Delegacja</h3>
+        <p class="text-lg leading-relaxed mb-8">Dwie osoby na umowach cywilnoprawnych pokrywają <strong>235 godzin
+                miesięcznie</strong>, uwalniając inwestora od konieczności siedzenia w sklepie. Harmonogram zmian jest
+            dopasowany do szczytu ruchu.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+            <div>
+                <h4 class="font-bold text-center mb-3">Harmonogram godzin pracy (tygodniowo)</h4>
+                <div class="ch"><canvas id="hrChart"></canvas></div>
+            </div>
+            <div class="space-y-5">
+                <div class="bg-slate-50 p-5 rounded border border-slate-200">
+                    <h5 class="font-bold text-xl text-bd mb-3"><i
+                            class="fa-solid fa-user-clock text-bp mr-2"></i>Pracownik 1: Zmiana poranna (~115h/mc)</h5>
+                    <ul class="text-sm text-slate-700 space-y-2">
+                        <li><i class="fa-solid fa-arrow-right text-bs mr-2"></i>Pon–Pt: <strong>09:00–14:00</strong>
+                        </li>
+                        <li><i class="fa-solid fa-arrow-right text-bs mr-2"></i>Obsługa dostaw B2B i logistyki</li>
+                        <li><i class="fa-solid fa-arrow-right text-bs mr-2"></i><strong>Koszt: ~4 000 PLN/mc</strong>
+                            (status &lt;26 lat)</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-50 p-5 rounded border border-slate-200">
+                    <h5 class="font-bold text-xl text-bd mb-3"><i
+                            class="fa-solid fa-user-check text-bp mr-2"></i>Pracownik 2: Szczyt ruchu (~120h/mc)</h5>
+                    <ul class="text-sm text-slate-700 space-y-2">
+                        <li><i class="fa-solid fa-arrow-right text-bs mr-2"></i>Pon–Pt: <strong>14:00–20:00</strong> +
+                            Soboty 10:00–18:00</li>
+                        <li><i class="fa-solid fa-arrow-right text-bs mr-2"></i>Wymagana wysoka asertywność sprzedażowa
+                        </li>
+                        <li><i class="fa-solid fa-arrow-right text-bs mr-2"></i><strong>Koszt: ~4 200 PLN/mc</strong>
+                        </li>
+                    </ul>
+                </div>
+                <div class="ib text-sm"><strong>Łącznie obciążenie kadrowe: ~8 200 PLN/mc.</strong> Umożliwia to
+                    właścicielowi skupienie się wyłącznie na zarządzaniu, dostawach i ekspansji.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCJA 10: MARKETING -->
+    <section class="card">
+        <h3 class="sh"><i class="fa-solid fa-bullseye text-bp"></i>10. Marketing w Warunkach Zakazu: Plan na 90 Dni</h3>
+        <p class="text-lg leading-relaxed mb-8">Brak możliwości płatnej reklamy zmusza do <strong>inteligentnego
+                marketingu organicznego</strong>. To paradoksalnie utrudnia wejście konkurencji i nagradza lojalność.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+            <div class="bg-slate-50 border border-slate-200 rounded p-5 text-center">
+                <i class="fa-brands fa-google text-4xl text-bp mb-3 block"></i>
+                <h5 class="font-bold text-bd mb-2">Google Maps / SEO</h5>
+                <p class="text-sm text-slate-600">Perfekcyjna wizytówka Google Moja Firma ze zdjęciami wnętrza 360°.
+                    Target: ocena <strong>&gt;4.8★</strong>. Klient szuka „vape Luboń" — musisz być pierwszy.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded p-5 text-center">
+                <i class="fa-solid fa-people-group text-4xl text-bp mb-3 block"></i>
+                <h5 class="font-bold text-bd mb-2">Społeczność osiedlowa</h5>
+                <p class="text-sm text-slate-600">Grupy facebookowe Lubonia, Osiedle Lubonianka — <strong>informacja o
+                        otwarciu</strong> (nie reklama produktu!). Karta stemplowa: darmowy serwis po 10 wizytach.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded p-5 text-center">
+                <i class="fa-solid fa-store text-4xl text-bp mb-3 block"></i>
+                <h5 class="font-bold text-bd mb-2">Estetyka witryny</h5>
+                <p class="text-sm text-slate-600">Matowa folia z geometrycznym wzorem. Neon z logo. Lokal jak
+                    <strong>premium serwis elektroniki</strong>, nie „dziupla". Witryna sama przyciąga wzrok i buduje
+                    wizerunek.
+                </p>
+            </div>
+        </div>
+
+        <h4 class="font-bold text-lg mb-4">Plan tygodniowy: Pierwsze 90 dni</h4>
+        <div class="space-y-3">
+            <div class="flex gap-4 items-start p-4 bg-slate-50 rounded border border-slate-200">
+                <div class="step-num">1–2</div>
+                <div><strong class="text-bd">Soft Opening (cicho)</strong>
+                    <p class="text-sm text-bm mt-1">Wdrożenie pracowników, test systemu kasowego, sprawdzenie układu
+                        regałów. Zero nagłośnienia — błędy popełniasz bez widzów.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 items-start p-4 bg-slate-50 rounded border border-slate-200">
+                <div class="step-num">3–4</div>
+                <div><strong class="text-bd">Aktywacja Google + Marketing Szeptany</strong>
+                    <p class="text-sm text-bm mt-1">Pełna wizytówka Google z wirtualnym spacerem. Informacja o otwarciu
+                        w lokalnych grupach osiedlowych. Pierwsze prośby o opinie 5★.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 items-start p-4 bg-slate-50 rounded border border-slate-200">
+                <div class="step-num">5–12</div>
+                <div><strong class="text-bd">Konwersja klientów jednorazówek</strong>
+                    <p class="text-sm text-bm mt-1">Każdy klient pytający o jednorazówkę dostaje <strong>kalkulację na
+                            kartce</strong>: 600 PLN/mc vs 180 PLN/mc przy przejściu na system otwarty. Pracownicy
+                        sprzedają zestaw startowy „od ręki".</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SEKCJA 11: RYZYKA -->
+    <section class="card">
+        <h3 class="sh"><i class="fa-solid fa-triangle-exclamation text-bp"></i>11. Mapa Ryzyk i Plan Awaryjny</h3>
+        <p class="text-lg leading-relaxed mb-8">Każdy dobry biznesplan musi zakładać najgorszy scenariusz. Oto wszystkie
+            kluczowe zagrożenia z gotowym planem działania na każde z nich.</p>
+        <div class="overflow-x-auto mb-10">
+            <table class="w-full text-sm text-left border border-slate-200 rounded-lg overflow-hidden">
+                <thead class="bg-bd text-white text-xs uppercase">
+                    <tr>
+                        <th class="py-3 px-4">Ryzyko</th>
+                        <th class="py-3 px-4 text-center">Praw.</th>
+                        <th class="py-3 px-4 text-center">Siła</th>
+                        <th class="py-3 px-4">Plan działania</th>
+                    </tr>
+                </thead>
+                <tbody class="text-slate-600">
+                    <tr class="border-b border-slate-100 trow">
+                        <td class="py-3 px-4 font-semibold text-bd">Podwyżki akcyzy 2027–2028 (1,80 zł/ml)</td>
+                        <td class="py-3 px-4 text-center"><span class="risk-c">PEWNE</span></td>
+                        <td class="py-3 px-4 text-center"><span class="risk-h">WYSOKA</span></td>
+                        <td class="py-3 px-4 text-xs">Pivot na longfille i serwis. Edukacja klientów: vape nadal 4×
+                            tańsze niż papierosy. Nie trzymać dużych zapasów płynów.</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 trow">
+                        <td class="py-3 px-4 font-semibold text-bd">Zakaz jednorazówek i aromatów (TPD3)</td>
+                        <td class="py-3 px-4 text-center"><span class="risk-h">WYSOKIE</span></td>
+                        <td class="py-3 px-4 text-center"><span class="risk-m">ŚREDNIA</span></td>
+                        <td class="py-3 px-4 text-xs">Sklep oparty na systemach otwartych jest <strong>odporny</strong>.
+                            Jednorazówki eliminować stopniowo już od 2026.</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 trow">
+                        <td class="py-3 px-4 font-semibold text-bd">Otwarcie dużej sieci w promieniu 500m</td>
+                        <td class="py-3 px-4 text-center"><span class="risk-m">ŚREDNIE</span></td>
+                        <td class="py-3 px-4 text-center"><span class="risk-h">WYSOKA</span></td>
+                        <td class="py-3 px-4 text-xs">Ugruntować bazę lojalnych klientów przed tym zdarzeniem. Serwis i
+                            doradztwo — tego duże sieci nie replikują.</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 trow">
+                        <td class="py-3 px-4 font-semibold text-bd">Sprzedaż nieletniemu (błąd pracownika)</td>
+                        <td class="py-3 px-4 text-center"><span class="risk-m">ŚREDNIE</span></td>
+                        <td class="py-3 px-4 text-center"><span class="risk-c">KATASTROFA</span></td>
+                        <td class="py-3 px-4 text-xs">Bezwzględny SOP: zawsze sprawdzaj dokument. Klauzule w umowie
+                            pracownika. Kara sanepidu to nawet 200 000 PLN + zamknięcie.</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 trow">
+                        <td class="py-3 px-4 font-semibold text-bd">Utrata kluczowego pracownika</td>
+                        <td class="py-3 px-4 text-center"><span class="risk-h">WYSOKIE</span></td>
+                        <td class="py-3 px-4 text-center"><span class="risk-m">ŚREDNIA</span></td>
+                        <td class="py-3 px-4 text-xs">Cross-training obu pracowników. Pisemne procedury każdego procesu.
+                            Właściciel zna każdą operację i może zastąpić.</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 trow">
+                        <td class="py-3 px-4 font-semibold text-bd">Katastrofa płynności (obrót &lt;25k w mc 7)</td>
+                        <td class="py-3 px-4 text-center"><span class="risk-m">ŚREDNIE</span></td>
+                        <td class="py-3 px-4 text-center"><span class="risk-h">WYSOKA</span></td>
+                        <td class="py-3 px-4 text-xs">Punkt decyzyjny: mc 8. Likwidacja kontrolowana — sprzedaż towaru
+                            innym sklepom po kosztach, rozwiązanie umów z 1-mies. wyprzedzeniem.</td>
+                    </tr>
+                    <tr class="trow">
+                        <td class="py-3 px-4 font-semibold text-bd">Wpadka reklamowa pracownika (social media)</td>
+                        <td class="py-3 px-4 text-center"><span class="risk-l">NISKIE</span></td>
+                        <td class="py-3 px-4 text-center"><span class="risk-h">WYSOKA</span></td>
+                        <td class="py-3 px-4 text-xs">Szkolenie przed pierwszym dniem pracy. Zakaz prowadzenia profili
+                            firmowych przez pracowników. Klauzula dyscyplinarna w umowie.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4 class="font-bold text-xl mb-4"><i class="fa-solid fa-door-open text-bp mr-2"></i>Exit Strategies: Plany
+            Wyjścia</h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-green-50 border border-green-200 rounded p-5">
+                <h5 class="font-bold text-ok mb-2"><i class="fa-solid fa-handshake mr-1"></i>Sprzedaż biznesu (M&A)</h5>
+                <p class="text-sm text-slate-600">Rentowny sklep vape ze stałą bazą klientów wyceniany jest na
+                    <strong>3,5–4,5× roczny EBITDA</strong>. Przy wyniku 100–120k PLN/rok = wartość 350–540k PLN. Kupcy
+                    z sieci Liquider, VapeStore.
+                </p>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded p-5">
+                <h5 class="font-bold text-bp mb-2"><i class="fa-solid fa-arrows-spin mr-1"></i>Konwersja lokalu</h5>
+                <p class="text-sm text-slate-600">Baza klientów i lokal zostają. Zamiana profilu na sklep z chemią
+                    spożywczą do DIY (legalna alternatywa), sklep z elektroniką lub punkt logistyczny Allegro/InPost.
+                </p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded p-5">
+                <h5 class="font-bold text-slate-700 mb-2"><i class="fa-solid fa-circle-stop mr-1"></i>Likwidacja
+                    kontrolowana</h5>
+                <p class="text-sm text-slate-600">Gdy wyniki nie rokują po mc 9–10: błyskawiczna sprzedaż towaru
+                    hurtownicy po cenie zakupu, rozwiązanie umów, zwolnienie lokalu. Minimalizacja straty.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKCJA 12: KCS RANKING -->
+    <section class="card">
+        <h3 class="sh"><i class="fa-solid fa-trophy text-bp"></i>12. 10 Kluczowych Czynników Sukcesu</h3>
+        <p class="text-lg leading-relaxed mb-8">Ranking rzeczy, które muszą zostać zrobione dobrze, żeby ten projekt
+            wypalił. Kolejność ma znaczenie — im wyżej, tym ważniejsze.</p>
+        <div class="space-y-3 mb-10">
+            <div class="flex gap-4 items-start p-4 rounded border-l-4 border-bp bg-blue-50">
+                <div class="step-num flex-shrink-0">1</div>
+                <div><strong class="text-bd">Całkowite porzucenie jednorazówek</strong>
+                    <p class="text-sm text-bm mt-1">Pivot na systemy otwarte i longfille. To fundament — bez tego biznes
+                        nie przeżyje kolejnych podwyżek akcyzy. <span class="badge">Krytyczne</span></p>
+                </div>
+            </div>
+            <div class="flex gap-4 items-start p-4 rounded border-l-4 border-bp bg-slate-50">
+                <div class="step-num flex-shrink-0">2</div>
+                <div><strong class="text-bd">Perfekcyjny Google Moja Firma + Click&Collect</strong>
+                    <p class="text-sm text-bm mt-1">Jedyne legalne narzędzie pozyskiwania klientów. Ocena 4.8+★, zdjęcia
+                        360°, odpowiadanie na każdą opinię.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 items-start p-4 rounded border-l-4 border-bs bg-slate-50">
+                <div class="step-num flex-shrink-0">3</div>
+                <div><strong class="text-bd">Godziny otwarcia 10:00–20:00</strong>
+                    <p class="text-sm text-bm mt-1">Okno powrotu z Poznania (16:30–20:00) to niezagospodarowana złota
+                        żyła. Konkurencja zamyka o 18–19. Otwórz o godzinę dłużej.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 items-start p-4 rounded border-l-4 border-bs bg-slate-50">
+                <div class="step-num flex-shrink-0">4</div>
+                <div><strong class="text-bd">Mini-hub serwisowy na miejscu</strong>
+                    <p class="text-sm text-bm mt-1">Marża 90%+. Zatrzymuje klienta na wiele lat. Żaden duży sklep tego
+                        nie oferuje — to Twoja przewaga.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 items-start p-4 rounded border-l-4 border-c3 bg-slate-50">
+                <div class="step-num flex-shrink-0">5</div>
+                <div><strong class="text-bd">Parking minimum 2 miejsca</strong>
+                    <p class="text-sm text-bm mt-1">Klient zmotoryzowany wróci z Poznania i zatrzyma się — tylko jeśli
+                        nie musi krążyć 10 minut po parkingu. Bez tego tracisz 25% ruchu.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 items-start p-4 rounded border-l-4 border-c3 bg-slate-50">
+                <div class="step-num flex-shrink-0">6</div>
+                <div><strong class="text-bd">Skrypt konwersji „palacz → vaper"</strong>
+                    <p class="text-sm text-bm mt-1">Kalkulacja: 700 PLN/mc na papierosy vs 180 PLN na pod+longfill.
+                        Każdy pracownik musi umieć ją powiedzieć w 90 sekund i domknąć sprzedaż zestawu startowego.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 items-start p-4 rounded border-l-4 border-c4 bg-slate-50">
+                <div class="step-num flex-shrink-0">7</div>
+                <div><strong class="text-bd">Bezwzględna kontrola wieku — zero wyjątków</strong>
+                    <p class="text-sm text-bm mt-1">Kara za sprzedaż nieletniemu = nawet 200 000 PLN + zamknięcie. Jeden
+                        błąd pracownika = koniec firmy. SOP na piśmie od dnia 1.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 items-start p-4 rounded border-l-4 border-c4 bg-slate-50">
+                <div class="step-num flex-shrink-0">8</div>
+                <div><strong class="text-bd">Estetyka premium (nie „dziupla")</strong>
+                    <p class="text-sm text-bm mt-1">Matowe witryny, neon geometryczny, białe LED. Lokal jak nowoczesny
+                        serwis elektroniki = przyciąga kobiety i klientów w krawatach, nie odpycha ich.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 items-start p-4 rounded border-l-4 border-c5 bg-slate-50">
+                <div class="step-num flex-shrink-0">9</div>
+                <div><strong class="text-bd">Rezerwa gotówkowa na 6 miesięcy</strong>
+                    <p class="text-sm text-bm mt-1">Pierwsze 3–4 miesiące to strata. Musisz to wytrzymać bez paniki i
+                        decyzji z desperacji. Minimum 25–30k PLN rezerwy poza CAPEX-em.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 items-start p-4 rounded border-l-4 border-c5 bg-slate-50">
+                <div class="step-num flex-shrink-0">10</div>
+                <div><strong class="text-bd">Elastyczność asortymentowa</strong>
+                    <p class="text-sm text-bm mt-1">Słuchaj klientów i reaguj szybko. Jeśli ktoś pyta o produkt którego
+                        nie masz — zamów go. Sklep, który się uczy od klientów, zawsze wyprzedzi ten, który zamówił co
+                        przyszło i tyle.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Końcowe podsumowanie / TOP 5 zagrożeń -->
+        <div class="bg-bd rounded-xl p-8 text-white">
+            <h4 class="text-xl font-bold mb-6 border-b border-slate-700 pb-3">Top 5 Zagrożeń — Zaplanuj Odpowiedź PRZED
+                Otwarciem</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-800 rounded p-4"><span class="text-bs font-bold text-sm">⚡ #1 — Akcyza 2027:</span>
+                    <p class="text-slate-300 text-xs mt-1">Przygotuj teraz strategię „bez płynów gotowych" — model
+                        oparty na longfillach. Klient nie ucieknie jeśli oszczędza 400 PLN/mc.</p>
+                </div>
+                <div class="bg-slate-800 rounded p-4"><span class="text-bs font-bold text-sm">⚡ #2 — TPD3 (zakaz
+                        aromatów):</span>
+                    <p class="text-slate-300 text-xs mt-1">Miej plan B: konwersja na sklep z chemią spożywczą i
+                        koncentratami smakowymi jako osobna działalność.</p>
+                </div>
+                <div class="bg-slate-800 rounded p-4"><span class="text-bs font-bold text-sm">⚡ #3 — Duża sieć w
+                        sąsiedztwie:</span>
+                    <p class="text-slate-300 text-xs mt-1">Zbuduj twardą bazę lojalnych klientów w pierwszych 6 mies.
+                        Oni nie pojadą do Liquider po znajomą twarz za ladą.</p>
+                </div>
+                <div class="bg-slate-800 rounded p-4"><span class="text-bs font-bold text-sm">⚡ #4 — Błąd pracownika
+                        (nieletni):</span>
+                    <p class="text-slate-300 text-xs mt-1">SOP od dnia 1. Klauzule w umowach. Bez dokumentu = bez
+                        zakupu. Bezwzględnie, zawsze, zero wyjątków.</p>
+                </div>
+                <div class="bg-slate-800 rounded p-4 md:col-span-2"><span class="text-bs font-bold text-sm">⚡ #5 —
+                        Katastrofa płynności:</span>
+                    <p class="text-slate-300 text-xs mt-1">Jeśli miesiąc 7 nie przynosi 25 000 PLN — nie czekaj. Uruchom
+                        plan likwidacji kontrolowanej. Każdy kolejny miesiąc to stracona gotówka.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <footer
+        style="background:#0f172a;color:#64748b;padding:2.5rem 1rem;text-align:center;font-size:.85rem;border-top:1px solid #1e293b;margin-top:3rem">
+        <p style="font-weight:600;margin-bottom:.4rem;color:#e2e8f0">&copy; 2026 Kompleksowy Raport Inwestycyjny: Vape
+            Shop Luboń &middot; Horyzont 2026&ndash;2028</p>
+        <p style="font-size:.75rem">Dane rynkowe na podstawie analizy dystrybutorów B2B PL (CK Complex, VCP,
+            Chemnovatic), harmonogramu akcyzy MF oraz obserwacji rynkowych. Projekcje finansowe mają charakter
+            szacunkowy.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const lat = 52.348991, lng = 16.873972;
+            const map = L.map('map', { renderer: L.canvas() }).setView([lat, lng], 14.5);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19 }).addTo(map);
+            L.circle([lat, lng], { color: '#2563eb', fillColor: '#2563eb', fillOpacity: 0.08, weight: 2, radius: 800 }).addTo(map)
+                .bindPopup('<b>Strefa piesza (800m)</b><br>~10 800 mieszkańców').openPopup();
+            L.circle([lat, lng], { color: '#94a3b8', fillColor: '#94a3b8', fillOpacity: 0.04, weight: 1.5, dashArray: '6', radius: 3000 }).addTo(map)
+                .bindPopup('<b>Strefa samochodowa (3km)</b>');
+            L.circleMarker([lat, lng], { radius: 9, fillColor: '#2563eb', color: '#fff', weight: 3, opacity: 1, fillOpacity: 1 }).addTo(map)
+                .bindTooltip('<span style="color:#2563eb;font-weight:700;font-family:Inter,sans-serif"><i class="fa-solid fa-location-dot"></i> Lokalizacja inwestycji</span>', { permanent: true, direction: 'right', offset: [10, 0] });
+            L.circleMarker([52.349955, 16.880120], { radius: 7, fillColor: '#dc2626', color: '#fff', weight: 2, fillOpacity: 0.9 }).addTo(map)
+                .bindTooltip('<span style="color:#dc2626;font-weight:700;font-family:Inter,sans-serif"><i class="fa-solid fa-store"></i> Liquider &mdash; CH Pajo (Żabikowska 66)</span>', { permanent: false, direction: 'right' });
+            L.circleMarker([52.349070, 16.882202], { radius: 7, fillColor: '#d97706', color: '#fff', weight: 2, fillOpacity: 0.9 }).addTo(map)
+                .bindTooltip('<span style="color:#b45309;font-weight:700;font-family:Inter,sans-serif"><i class="fa-solid fa-cloud"></i> Fog &mdash; Intermarché (Żabikowska 53B)</span>', { permanent: false, direction: 'left' });
+        });
+
+        /* Paleta wykresów: 2 kolory główne + czerwony dla alertów */
+        const P = {
+            dark: '#1e3a8a',   /* 30%: granat — słupki, wypełnienia główne */
+            blue: '#2563eb',   /* 10%: akcent — linie, aktywne elementy */
+            light: '#bfdbfe',   /* wariant jasny */
+            muted: '#e2e8f0',   /* szary — tło alternatywne */
+            red: '#dc2626',   /* alert czerwony */
+            amber: '#b45309',   /* alert pomarańczowy */
+            green: '#15803d',   /* alert zielony */
+            text: '#1e293b'
+        };
+        Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+        Chart.defaults.font.size = 12;
+        Chart.defaults.color = '#64748b';
+        const tt = { backgroundColor: '#0f172a', titleColor: '#f1f5f9', bodyColor: '#cbd5e1', padding: 10, cornerRadius: 6, borderColor: '#1e293b', borderWidth: 1 };
+
+        // Catchment
+        new Chart(document.getElementById('catchmentChart'), { type: 'doughnut', data: { labels: ['Osiedle Lubonianka (~60%)', 'Tranzyt z Poznania (25%)', 'Okoliczne dzielnice (10%)', 'Pozostali (5%)'], datasets: [{ data: [60, 25, 10, 5], backgroundColor: [P.dark, P.blue, P.light, P.muted], borderWidth: 3, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { padding: 14, font: { size: 11 } } }, tooltip: tt } } });
+
+        // Shop trend
+        new Chart(document.getElementById('shopTrendChart'), { type: 'line', data: { labels: ['2022', '2023', '2024', '2025', '2026*', '2027*', '2028*'], datasets: [{ label: 'Liczba sklepów vape w Polsce', data: [1400, 1700, 1800, 1650, 1470, 1300, 1200], borderColor: P.blue, backgroundColor: 'rgba(37,99,235,0.08)', fill: true, tension: 0.4, borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: P.blue }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: tt }, scales: { y: { beginAtZero: false, min: 1000, grace: '10%', grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } } });
+
+        // Market shift
+        new Chart(document.getElementById('marketShiftChart'), { type: 'bar', data: { labels: ['Jednorazówki', 'Syst. zamknięte', 'Longfille', 'Sprzęt wieloraz.', 'Serwis/inne'], datasets: [{ label: 'Udział 2024 (%)', data: [35, 20, 25, 18, 2], backgroundColor: P.muted, borderRadius: 3 }, { label: 'Udział 2026 (%)', data: [5, 10, 45, 32, 8], backgroundColor: P.blue, borderRadius: 3 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { tooltip: tt, legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, max: 55, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } } });
+
+        // Excise chart
+        new Chart(document.getElementById('exciseChart'), { type: 'line', data: { labels: ['2024', '2025', '2026', '2027', '2028*'], datasets: [{ label: 'Akcyza na płyny (zł/ml)', data: [0.55, 0.96, 1.44, 1.80, 2.10], borderColor: P.red, backgroundColor: 'rgba(220,38,38,0.07)', fill: true, tension: 0.3, borderWidth: 2.5, pointRadius: 5, pointBackgroundColor: P.red }, { label: 'Cena det. liquidu 10ml (PLN)', data: [12, 18, 28, 36, 45], borderColor: P.amber, backgroundColor: 'rgba(180,83,9,0.06)', fill: true, tension: 0.3, borderWidth: 2, borderDash: [5, 3], pointRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { tooltip: { ...tt, mode: 'index', intersect: false } }, scales: { y: { beginAtZero: true, grace: '10%', grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } } });
+
+        // Competitor radar
+        new Chart(document.getElementById('compChart'), { type: 'radar', data: { labels: ['Asortyment', 'Obsługa', 'Lokalizacja', 'Cena', 'Serwis', 'Parking'], datasets: [{ label: 'Liquider (CH Pajo)', data: [8, 7, 7, 6, 3, 4], borderColor: P.red, backgroundColor: 'rgba(220,38,38,0.08)', borderWidth: 2 }, { label: 'Fog (Intermarché)', data: [5, 4, 9, 7, 1, 8], borderColor: P.amber, backgroundColor: 'rgba(180,83,9,0.08)', borderWidth: 2, borderDash: [4, 3] }, { label: 'Nasz sklep (cel)', data: [7, 10, 9, 7, 9, 9], borderColor: P.blue, backgroundColor: 'rgba(37,99,235,0.08)', borderWidth: 2.5 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' }, tooltip: tt }, scales: { r: { min: 0, max: 10, ticks: { display: false }, grid: { color: '#e2e8f0' }, pointLabels: { font: { size: 11 } } } } } });
+
+        // Margin chart
+        new Chart(document.getElementById('marginChart'), { type: 'bar', data: { labels: ['Longfille', 'Grzałki', 'Sprzęt', 'Bazy/Shoty', 'Jednorazówki'], datasets: [{ label: 'Marża brutto (%)', data: [58, 60, 32, 20, 5], backgroundColor: [P.dark, P.dark, P.blue, P.amber, P.red], borderRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { display: false }, tooltip: tt }, scales: { x: { beginAtZero: true, max: 80, ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } }, y: { grid: { display: false } } } } });
+
+        // Inventory donut
+        new Chart(document.getElementById('invChart'), { type: 'doughnut', data: { labels: ['Longfille 40%', 'Sprzęt 28.5%', 'Mat. Eksp. 17%', 'Bazy/Shoty 8.5%', 'Jednorazówki 6%'], datasets: [{ data: [14000, 10000, 6000, 3000, 2000], backgroundColor: [P.dark, P.blue, P.light, P.muted, '#f8fafc'], borderWidth: 3, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { position: 'bottom', labels: { padding: 10, font: { size: 11 } } }, tooltip: { ...tt, callbacks: { label: ctx => `${ctx.label}: ${ctx.raw.toLocaleString()} PLN` } } } } });
+
+        // 36-month projection
+        const months = ['Mc1', 'Mc2', 'Mc3', 'Mc4', 'Mc5', 'Mc6', 'Mc7', 'Mc8', 'Mc9', 'Mc10', 'Mc11', 'Mc12', 'Mc15', 'Mc18', 'Mc21', 'Mc24', 'Mc27', 'Mc30', 'Mc33', 'Mc36'];
+        new Chart(document.getElementById('projChart'), {
+            type: 'line', data: {
+                labels: months, datasets: [
+                    { label: 'Optymistyczny', data: [18000, 28000, 42000, 52000, 58000, 62000, 65000, 68000, 70000, 72000, 74000, 76000, 82000, 88000, 92000, 96000, 100000, 105000, 110000, 115000], borderColor: P.green, backgroundColor: 'rgba(21,128,61,0.06)', fill: true, tension: 0.4, borderWidth: 2 },
+                    { label: 'Bazowy', data: [12000, 16000, 22000, 28000, 32000, 36000, 40000, 43000, 45000, 47000, 50000, 52000, 58000, 62000, 65000, 68000, 71000, 74000, 77000, 80000], borderColor: P.blue, backgroundColor: 'rgba(37,99,235,0.07)', fill: true, tension: 0.4, borderWidth: 2.5 },
+                    { label: 'Pesymistyczny', data: [8000, 10000, 12000, 14000, 15000, 16000, 17000, 17500, 18000, 18000, 18500, 19000, 20000, 22000, 24000, 26000, 28000, 30000, 32000, 34000], borderColor: P.red, backgroundColor: 'rgba(220,38,38,0.04)', fill: true, tension: 0.4, borderWidth: 2, borderDash: [5, 3] },
+                    { label: 'Próg OPEX', data: months.map(() => 28700), borderColor: '#94a3b8', borderWidth: 1.5, borderDash: [4, 4], pointRadius: 0, fill: false }
+                ]
+            }, options: { responsive: true, maintainAspectRatio: false, plugins: { tooltip: { ...tt, mode: 'index', intersect: false, callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw.toLocaleString()} PLN` } }, legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, grace: '5%', ticks: { callback: v => (v / 1000) + 'k PLN' }, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } }
+        });
+
+        // Daily tx
+        new Chart(document.getElementById('dailyTxChart'), { type: 'bar', data: { labels: ['Break-even (12k)', 'Cel bazowy (30k)', 'Cel dobry (45k)', 'Cel optym. (60k)'], datasets: [{ label: 'Transakcji/dzień', data: [8, 18, 27, 35], backgroundColor: [P.red, P.amber, P.blue, P.dark], borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: tt }, scales: { y: { beginAtZero: true, title: { display: true, text: 'Transakcji dziennie' }, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } } });
+
+        // Cumulative cashflow
+        const months12 = ['Mc1', 'Mc2', 'Mc3', 'Mc4', 'Mc5', 'Mc6', 'Mc7', 'Mc8', 'Mc9', 'Mc10', 'Mc11', 'Mc12', 'Mc16', 'Mc20', 'Mc24'];
+        const cumulative = [-18000, -32000, -42000, -47000, -44000, -36000, -22000, -5000, 10000, 26000, 44000, 64000, 120000, 176000, 252000];
+        new Chart(document.getElementById('cashflowChart'), { type: 'line', data: { labels: months12, datasets: [{ label: 'Skumulowany cashflow (PLN)', data: cumulative, borderColor: P.blue, backgroundColor: 'rgba(37,99,235,0.07)', fill: true, tension: 0.4, borderWidth: 2.5, pointBackgroundColor: cumulative.map(v => v < 0 ? P.red : P.green), pointRadius: 5 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { tooltip: { ...tt, callbacks: { label: ctx => `${ctx.raw.toLocaleString()} PLN` } }, legend: { display: false } }, scales: { y: { grace: '10%', ticks: { callback: v => (v / 1000) + 'k PLN' }, grid: { color: '#f1f5f9' }, afterDataLimits: ax => { ax.min = Math.min(ax.min, -55000) } }, x: { grid: { display: false } } } } });
+
+        // Age chart
+        new Chart(document.getElementById('ageChart'), { type: 'doughnut', data: { labels: ['18–24 lat', '25–35 lat', '36–45 lat', '46+ lat'], datasets: [{ data: [22, 45, 24, 9], backgroundColor: [P.light, P.dark, P.blue, P.muted], borderWidth: 3, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { padding: 12, font: { size: 11 } } }, tooltip: tt } } });
+
+        // HR chart
+        new Chart(document.getElementById('hrChart'), { type: 'bar', data: { labels: ['Pon', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob'], datasets: [{ label: 'Pracownik 1 (09:00–14:00)', data: [5, 5, 5, 5, 5, 0], backgroundColor: P.dark, borderRadius: 3 }, { label: 'Pracownik 2 (14:00–20:00)', data: [6, 6, 6, 6, 6, 8], backgroundColor: P.blue, borderRadius: 3 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { tooltip: tt, legend: { position: 'bottom' } }, scales: { x: { stacked: false, grid: { display: false } }, y: { beginAtZero: true, title: { display: true, text: 'Godziny pracy' }, grid: { color: '#f1f5f9' } } } } });
+    </script>
+</body>
+
+</html>

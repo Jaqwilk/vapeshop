@@ -1,0 +1,134 @@
+# Prompt: Gemini Deep Research — Branding Polskiego Vape Shopu
+
+---
+
+## WKLEJ TEN PROMPT DO GEMINI DEEP RESEARCH
+
+---
+
+Przeprowadź szczegółowy research dotyczący **brandingu specjalistycznych sklepów vape (ESD) w Polsce**, ze szczególnym uwzględnieniem rynku Poznań–Luboń. Kontekst: planuję otwarcie nowego, specjalistycznego sklepu ESD w Luboniu (gmina granicząca z Poznaniem) w 2026 roku. Sklep będzie nastawiony na systemy otwarte, longfille i serwis sprzętu — nie na jednorazówki. Target: vaperzy 20–40 lat, świadomi, szukający eksperta.
+
+---
+
+### ZAKRES BADANIA
+
+#### 1. ANALIZA BRANDINGU POLSKIEJ KONKURENCJI
+
+Zbadaj identyfikację wizualną i strategię brandingową następujących polskich sieci i sklepów vape:
+
+- **Liquider** (sieć ogólnopolska, CH Pajo Luboń)
+- **Vape Store** / **Vaping Point** (jeśli obecne w Wielkopolsce)
+- **FumePol**, **VapeCity**, **VapeKing**, **VapeLand** (lub inne znane sieci PL)
+- **Sklepy niezależne** z Poznania i okolic
+
+Dla każdego zbadaj:
+- Nazwa marki: znaczenie, konotacje, łatwość zapamiętania, domenowalność
+- Logo: styl (minimalistyczny / retro / tech / organic), paleta barw, użyte ikony/symbole
+- Typografia: kroje pisma (serif / sans / display), charakter
+- Tone of voice: jak marka komunikuje się z klientem (ekspercki / przyjazny / lifestyle / medyczny)
+- Obecność online: Google Maps, Instagram (jeśli widoczne publicznie), strona www
+- Slogan lub claim (jeśli istnieje)
+- Czego w ich brandingu brakuje — jakie luki możemy wypełnić
+
+#### 2. ANALIZA TRENDÓW BRANDINGOWYCH W BRANŻY VAPE W EUROPIE
+
+Zbadaj jak wyglądają najsilniejsze brandingi vape shopów w UK, Niemczech i Czechach:
+
+- Jakie nazwy dominują (słowa angielskie vs. lokalne, skróty, abstrakcje)?
+- Jakie palety barw są najpopularniejsze i dlaczego?
+- Które sklepy mają najsilniejszą identyfikację wizualną — opisz konkretne przykłady
+- Trend: minimalizm vs. ekspresja vs. medical/clean
+- Jak wygląda branding skierowany do doświadczonych vaperów (nie beginnersów)?
+
+#### 3. PSYCHOLOGIA NAZWY DLA VAPE SHOPU W PL 2026
+
+Zbadaj jakie cechy powinna mieć dobra nazwa dla polskiego vape shopu:
+
+- Maksymalna długość (sylaby, litery)
+- Polskie vs. angielskie nazwy — co działa lepiej w segmencie specjalistycznym?
+- Nazwy nawiązujące do: pary/mgły/powietrza/smaku/chemii/rzemiosła/ekspertyzy
+- Nazwy, których należy unikać (zbyt ogólne, źle kojarzące się, trudne do wymówienia przez PL)
+- Domenowalność `.pl` i `.com`
+- Możliwość rejestracji jako znak towarowy w klasie 34 (wyroby tytoniowe/ESD) EUIPO
+
+#### 4. PALETY KOLORÓW — KTÓRE DZIAŁAJĄ
+
+Zbadaj które palety kolorów są używane przez najsilniejsze sklepy vape i dlaczego:
+
+- Zestawienia kolorów kojarzących się z: zaufaniem (niebieski/granat), rzemiosłem (zieleń matcha, miedź), technologią (czarny/chrom), zdrowiem (biel/szałwia)
+- Kolory, których należy unikać w kontekście regulacji reklamowych (zbyt agresywne, kojarzone z alkoholem)
+- Przykłady konkretnych hex kodów z udanych brandingów europejskich
+
+#### 5. LOGOTYPY I SYMBOLE — CO DZIAŁA
+
+- Jakie ikony/symbole są najczęściej używane: chmura pary, liść, spirala, drop, atom, flame?
+- Które są już przesycone rynkowo i należy ich unikać?
+- Jakie znaki graficzne sprawdzają się w kontekście sklepu stacjonarnego (szyld, witryna, naklejka)?
+- Przykłady najlepszych logotypów europejskich vape shopów — opisz szczegółowo
+
+#### 6. NAMING — LISTA INSPIRACJI
+
+Wygeneruj pełną analizę kategorii nazw dla tego typu sklepu:
+
+**Kategoria A: Techniczno-eksperckie** (np. VaporLab, OhmPoint, CoilCraft)
+**Kategoria B: Mgła/Para/Powietrze** (np. Nimbus, Cirrus, Nebula, Vapora, Dymek)
+**Kategoria C: Smak/Zmysły** (np. Aroma, Pulsar, Flava, Nuance)
+**Kategoria D: Lokalne/Miejscowe** (np. Lubońska Mgiełka, Vape Poznań)
+**Kategoria E: Abstrakcyjne/Premium** (np. Volte, Ecto, Veyr, Novo)
+
+Dla każdej kategorii:
+- 5–8 propozycji nazw
+- Ocena każdej (1–10) pod kątem: łatwości wymowy, zapamiętania, oryginalności, domenowalności
+- Wskazanie top 2–3 w każdej kategorii
+
+#### 7. IDENTYFIKACJA WIZUALNA — CO MUSI ZAWIERAĆ
+
+Zbadaj jakie elementy musi posiadać kompletna identyfikacja wizualna małego specjalistycznego sklepu:
+
+- Logo (wersja pozioma, pionowa, standalone icon)
+- Paleta kolorów (primary, secondary, neutral, alert)
+- Typografia (heading font + body font — konkretne rekomendacje Google Fonts lub Adobe Fonts)
+- Szyld zewnętrzny: jakie formaty, materiały, podświetlenie
+- Materiały POS: metkownice, opakowania, torby, paragony
+- Mundurki / dress code pracowników
+- Wizytówki, ulotki (legalne formy bez reklamy produktów)
+- Opakowanie zbiorcze (karton, folia, naklejka)
+- Projekt witryny sklepu (co można, czego nie można wg prawa PL)
+
+#### 8. OGRANICZENIA PRAWNE DLA BRANDINGU VAPE W POLSCE
+
+Opisz szczegółowo:
+- Co może zawierać szyld sklepu vape (nazwa, logo, godziny) a czego nie może
+- Czy można używać słowa "vape"/"e-papieros" w nazwie szyldu?
+- Jakie kolory/grafiki na witrynie są dozwolone?
+- Czy można eksponować logo producenta (np. OXVA, Vaporesso) na zewnątrz?
+- Regulacje GIS i Sanepid dotyczące oznaczeń sklepu ESD
+
+---
+
+### FORMAT ODPOWIEDZI
+
+Proszę o odpowiedź w języku polskim. Odpowiedź powinna być:
+
+1. **Podzielona na sekcje** odpowiadające powyższym 8 punktom
+2. **Zawierać konkretne przykłady** z nazwami, opisami kolorów (hex jeśli możliwe), linkami do źródeł
+3. **Zawierać ranking** najsilniejszych brandingów PL i EU z uzasadnieniem
+4. **Zawierać tabelę porównawczą** polskiej konkurencji (nazwa, logo-styl, paleta, ToV, ocena 1–10)
+5. **Zawierać top 10 propozycji nazw** dla nowego sklepu z oceną każdej
+6. **Zawierać gotowe rekomendacje** — jaki styl brandingu wybrać i dlaczego, w kontekście lokalizacji Luboń/Poznań i targetu 20–40 lat
+
+---
+
+### KONTEKST DO UWZGLĘDNIENIA
+
+- Lokalizacja: Luboń (przygranicze Poznania, ul. Żabikowska okolice), klasa B lokalu ok. 30–45 m²
+- Bezpośredni konkurenci: Liquider (CH Pajo ~150m), Fog sklep w Intermarché (~180m)
+- Target: vaperzy 20–40 lat, świadomi, szukający eksperta i serwisu, nie impulsu
+- Budżet brandingowy: ok. 3 000–8 000 PLN (logo + szyld + materiały startowe)
+- Otwarcie: 2026 Q2
+- Wyróżniki: serwis sprzętu, ekspertyza longfill, godziny do 20:00, parking
+- Zakaz reklamy produktów ESD online i w witrynie (ustawa PL)
+
+---
+
+*Na podstawie zebranych danych zostanie wygenerowany raport brandingowy z przykładowymi wizualizacjami, propozycjami nazw i identyfikacji wizualnej.*

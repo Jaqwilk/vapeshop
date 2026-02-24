@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raport Brandingowy: Vape Shop Luboń 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box
+        }
+
+        body {
+            background: #f9fafb;
+            color: #1e293b;
+            font-family: 'Inter', system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 1.6
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 2.5rem;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, .06)
+        }
+
+        .sh {
+            color: #0f172a;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 1.75rem;
+            padding-bottom: .75rem;
+            border-bottom: 2px solid #2563eb;
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            letter-spacing: -.01em
+        }
+
+        .sh i {
+            color: #2563eb;
+            font-size: 1.1rem
+        }
+
+        .kpi {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.25rem;
+            text-align: center
+        }
+
+        .kpi-val {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #2563eb;
+            line-height: 1.1
+        }
+
+        .kpi-lab {
+            font-size: .68rem;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-top: .35rem
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: #2563eb;
+            padding: .15rem .65rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: .75rem;
+            border: 1px solid #bfdbfe
+        }
+
+        .risk-h {
+            background: #fee2e2;
+            color: #991b1b;
+            font-weight: 700;
+            border-radius: 4px;
+            padding: .15rem .5rem;
+            font-size: .72rem
+        }
+
+        .risk-m {
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+            border-radius: 4px;
+            padding: .15rem .5rem;
+            font-size: .72rem
+        }
+
+        .risk-l {
+            background: #dcfce7;
+            color: #14532d;
+            font-weight: 700;
+            border-radius: 4px;
+            padding: .15rem .5rem;
+            font-size: .72rem
+        }
+
+        .ch {
+            position: relative;
+            width: 100%;
+            height: 300px
+        }
+
+        @media(min-width:768px) {
+            .ch {
+                height: 340px
+            }
+        }
+
+        .trow:hover {
+            background: #f9fafb
+        }
+
+        /* Brand mockup cards */
+        .brand-card {
+            border-radius: 10px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem
+        }
+
+        .logo-display {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -.04em;
+            line-height: 1
+        }
+
+        .score-bar {
+            height: 6px;
+            border-radius: 3px;
+            background: #e2e8f0;
+            overflow: hidden
+        }
+
+        .score-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: #2563eb;
+            transition: width .3s
+        }
+
+        /* Color swatch */
+        .swatch {
+            width: 100%;
+            height: 80px;
+            border-radius: 6px;
+            display: flex;
+            align-items: flex-end;
+            padding: .5rem;
+            font-size: .65rem;
+            font-weight: 700;
+            letter-spacing: .06em
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+
+    <!-- HEADER -->
+    <header style="background:#0f172a;color:#fff;padding:5rem 1rem 4rem;border-bottom:3px solid #2563eb">
+        <div class="max-w-7xl mx-auto">
+            <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:1.25rem;color:#93c5fd">
+                <i class="fa-solid fa-paintbrush" style="font-size:.9rem"></i>
+                <span style="font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Raport
+                    Brandingowy &middot; Identyfikacja Wizualna &middot; 2026</span>
+            </div>
+            <h1
+                style="font-size:clamp(2rem,5vw,3.25rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.75rem;line-height:1.1">
+                Branding: Vape Shop Luboń</h1>
+            <p style="font-size:1.05rem;color:#94a3b8;font-weight:400;margin-bottom:.5rem">
+                <i class="fa-solid fa-location-dot" style="color:#2563eb;margin-right:.4rem"></i>Luboń / Poznań
+                &nbsp;&middot;&nbsp; Otwarcie Q2 2026 &nbsp;&middot;&nbsp; Segment: Specjalistyczny ESD
+            </p>
+            <p style="max-width:52rem;color:#64748b;font-size:.95rem;line-height:1.7;margin-top:1.25rem">
+                Kompleksowa analiza brandingowa oparta na badaniu rynku polskiego i europejskiego. Raport zawiera
+                scenariusze nazw, palety kolorów, kierunki logotypu, analizę konkurencji i rekomendacje końcowe dla
+                butikowego sklepu specjalistycznego w Luboniu.
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+                <div
+                    style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:1.25rem;text-align:center">
+                    <div style="font-size:1.6rem;font-weight:800;color:#60a5fa">25</div>
+                    <div
+                        style="font-size:.68rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-top:.35rem">
+                        Propozycji nazw</div>
+                </div>
+                <div
+                    style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:1.25rem;text-align:center">
+                    <div style="font-size:1.6rem;font-weight:800;color:#60a5fa">2</div>
+                    <div
+                        style="font-size:.68rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-top:.35rem">
+                        Scenariusze brandingowe</div>
+                </div>
+                <div
+                    style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:1.25rem;text-align:center">
+                    <div style="font-size:1.6rem;font-weight:800;color:#60a5fa">3–8k PLN</div>
+                    <div
+                        style="font-size:.68rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-top:.35rem">
+                        Budżet startowy</div>
+                </div>
+                <div
+                    style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:1.25rem;text-align:center">
+                    <div style="font-size:1.6rem;font-weight:800;color:#60a5fa">5</div>
+                    <div
+                        style="font-size:.68rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-top:.35rem">
+                        Rynków EU przebadanych</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-14">
+
+        <!-- SEKCJA 1: ANALIZA KONKURENCJI -->
+        <section class="card">
+            <h3 class="sh"><i class="fa-solid fa-chess"></i>1. Analiza Brandingu Polskiej Konkurencji</h3>
+            <p class="mb-6 text-slate-600">Rynek vape dzieli się na dwa bieguny: sieci franczyzowe (krzykliwe, masowe) i
+                niezależne butiki (eksperckie, ale bez spójnego brandingu). Luka między nimi to Twoja szansa.</p>
+
+            <div class="overflow-x-auto mb-8">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b-2 border-slate-200 text-xs text-slate-500 uppercase tracking-wide">
+                            <th class="py-3 text-left">Marka</th>
+                            <th class="py-3 text-left">Styl Logo</th>
+                            <th class="py-3 text-left">Paleta barw</th>
+                            <th class="py-3 text-left">Tone of Voice</th>
+                            <th class="py-3 text-center">Ocena</th>
+                            <th class="py-3 text-left">Główna Słabość</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-slate-100 trow">
+                            <td class="py-3 font-semibold">Liquider (CH Pajo)</td>
+                            <td class="py-3 text-slate-600">Neonowy, technologiczny</td>
+                            <td class="py-3"><span
+                                    style="display:inline-block;width:12px;height:12px;background:#000;border-radius:2px;margin-right:4px"></span><span
+                                    style="display:inline-block;width:12px;height:12px;background:#ff00ff;border-radius:2px;margin-right:4px"></span>Czerń
+                                + Neony</td>
+                            <td class="py-3">Hybrydowy (tech + młodzieżowy)</td>
+                            <td class="py-3 text-center"><span class="risk-m">6.5/10</span></td>
+                            <td class="py-3 text-xs text-slate-500">Masowy wizerunek, ryzykowny prawnie (maskotki)</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 trow">
+                            <td class="py-3 font-semibold">iSmoking (Poznań)</td>
+                            <td class="py-3 text-slate-600">Multibrandowy, amerykański</td>
+                            <td class="py-3"><span
+                                    style="display:inline-block;width:12px;height:12px;background:#E21E1D;border-radius:2px;margin-right:4px"></span>Czerwień
+                                + Biel</td>
+                            <td class="py-3">Entuzjastyczny, bezpośredni</td>
+                            <td class="py-3 text-center"><span class="risk-m">7.0/10</span></td>
+                            <td class="py-3 text-xs text-slate-500">Rozmycie (bonga, CBD) — brak eksperckości ESD</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 trow">
+                            <td class="py-3 font-semibold">Cloudshop (Poznań)</td>
+                            <td class="py-3 text-slate-600">Minimalistyczny, masowy</td>
+                            <td class="py-3"><span
+                                    style="display:inline-block;width:12px;height:12px;background:#60a5fa;border-radius:2px;margin-right:4px"></span>Błękit
+                                + Biel</td>
+                            <td class="py-3">Przystępny, korporacyjny</td>
+                            <td class="py-3 text-center"><span class="risk-m">6.0/10</span></td>
+                            <td class="py-3 text-xs text-slate-500">Wyeksploatowany motyw chmury — brak duszy</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 trow">
+                            <td class="py-3 font-semibold">VapeCity (ogólnopolski)</td>
+                            <td class="py-3 text-slate-600">Modernistyczny, miejski</td>
+                            <td class="py-3"><span
+                                    style="display:inline-block;width:12px;height:12px;background:#333;border-radius:2px;margin-right:4px"></span><span
+                                    style="display:inline-block;width:12px;height:12px;background:#9069AC;border-radius:2px;margin-right:4px"></span>Grafit
+                                + Fiolet</td>
+                            <td class="py-3">Techniczny, lifestyle'owy</td>
+                            <td class="py-3 text-center"><span class="risk-l">7.5/10</span></td>
+                            <td class="py-3 text-xs text-slate-500">Zbyt chłodny i anonimowy — brak intymności</td>
+                        </tr>
+                        <tr class="trow">
+                            <td class="py-3 font-semibold">VapeKing (ogólnopolski)</td>
+                            <td class="py-3 text-slate-600">Streetwear, graffiti</td>
+                            <td class="py-3"><span
+                                    style="display:inline-block;width:12px;height:12px;background:#000;border-radius:2px;margin-right:4px"></span><span
+                                    style="display:inline-block;width:12px;height:12px;background:#DAA520;border-radius:2px;margin-right:4px"></span>Czerń
+                                + Złoto</td>
+                            <td class="py-3">Hip-hopowy, młodzieżowy</td>
+                            <td class="py-3 text-center"><span class="risk-h">4.0/10</span></td>
+                            <td class="py-3 text-xs text-slate-500">Przestarzały estetycznie, odpycha klienta 30+</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h4 class="font-semibold mb-3 text-slate-700">Oceny wizualne konkurencji</h4>
+                    <div class="ch"><canvas id="compScoreChart"></canvas></div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3 text-slate-700">Luka rynkowa do zagospodarowania</h4>
+                    <div class="space-y-3 pt-2">
+                        <div
+                            style="background:#f0f6ff;border-left:3px solid #2563eb;padding:1rem;border-radius:0 6px 6px 0">
+                            <div class="font-semibold text-sm">Nikt nie robi "Premium Craft &amp; Service"</div>
+                            <div class="text-xs text-slate-500 mt-1">Brak marki łączącej ekspertyzę serwisową z
+                                butikowym designem i longfillem</div>
+                        </div>
+                        <div
+                            style="background:#f0f6ff;border-left:3px solid #2563eb;padding:1rem;border-radius:0 6px 6px 0">
+                            <div class="font-semibold text-sm">Cały rynek jest "krzykliwy"</div>
+                            <div class="text-xs text-slate-500 mt-1">Klient 30+ szuka spokojnego, eksperckiego miejsca —
+                                tego nie ma w promieniu 5km</div>
+                        </div>
+                        <div
+                            style="background:#f0f6ff;border-left:3px solid #2563eb;padding:1rem;border-radius:0 6px 6px 0">
+                            <div class="font-semibold text-sm">Żadna marka nie ma spójnego brandbooka</div>
+                            <div class="text-xs text-slate-500 mt-1">Niezależne sklepy mają obsługę 9/10 ale
+                                identyfikację 4/10 — to Twoja przewaga</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 2: MODELE EUROPEJSKIE -->
+        <section class="card">
+            <h3 class="sh"><i class="fa-solid fa-earth-europe"></i>2. Europejskie Modele Brandingowe</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div style="border:2px solid #2563eb;border-radius:10px;padding:1.5rem;position:relative">
+                    <div
+                        style="position:absolute;top:-12px;left:16px;background:#2563eb;color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.1em;padding:.2rem .7rem;border-radius:4px">
+                        REKOMENDOWANY</div>
+                    <div class="font-bold text-lg mb-1">UK Boutique</div>
+                    <div class="text-xs text-slate-500 mb-3">House of Vapes London</div>
+                    <p class="text-sm text-slate-600">Ciepłe drewno, papier kraft, miedź. Kawiarnia-serwis. Klient
+                        przychodzi po poradę, zostaje godzinę.</p>
+                    <div class="mt-3 flex gap-2 flex-wrap">
+                        <span class="badge">Rzemiosło</span>
+                        <span class="badge">Intimność</span>
+                        <span class="badge">Premium</span>
+                    </div>
+                    <div class="mt-3 text-xs font-semibold" style="color:#2563eb">Dopasowanie: Bardzo Wysokie</div>
+                </div>
+                <div style="border:1px solid #e2e8f0;border-radius:10px;padding:1.5rem">
+                    <div class="font-bold text-lg mb-1">DE Clinical</div>
+                    <div class="text-xs text-slate-500 mb-3">High-End Smoke</div>
+                    <p class="text-sm text-slate-600">Srebro, sterylna biel, szkło. Apotetka dla vape. Techniczna
+                        precyzja i zimna elegancja.</p>
+                    <div class="mt-3 flex gap-2 flex-wrap">
+                        <span class="badge">Technologia</span>
+                        <span class="badge">Precyzja</span>
+                    </div>
+                    <div class="mt-3 text-xs font-semibold text-slate-400">Dopasowanie: Średnie</div>
+                </div>
+                <div style="border:1px solid #e2e8f0;border-radius:10px;padding:1.5rem">
+                    <div class="font-bold text-lg mb-1">CZ Mega Store</div>
+                    <div class="text-xs text-slate-500 mb-3">Vaprio (50 sklepów)</div>
+                    <p class="text-sm text-slate-600">Ostra zieleń + czerń. Duży wybór, system spójny. Model franczyzowy
+                        nie do powtórzenia na 35m².</p>
+                    <div class="mt-3 flex gap-2 flex-wrap">
+                        <span class="badge">Skalowalność</span>
+                    </div>
+                    <div class="mt-3 text-xs font-semibold text-slate-400">Dopasowanie: Niskie</div>
+                </div>
+            </div>
+            <div
+                style="background:#f0f6ff;border-left:3px solid #2563eb;padding:1rem 1.25rem;border-radius:0 6px 6px 0">
+                <strong>Rekomendacja strategiczna:</strong> UK Boutique + subtelny akcent DE Clinical = rzemieślnik
+                który zna się na inżynierii. Klient czuje ekskluzywność butiku i jednocześnie ufа precyzji serwisanta.
+            </div>
+        </section>
+
+        <!-- SEKCJA 3: PROPOZYCJE NAZW -->
+        <section class="card">
+            <h3 class="sh"><i class="fa-solid fa-tag"></i>3. Top 10 Propozycji Nazw — Oceny i Wizualizacje</h3>
+            <p class="mb-6 text-slate-600">Każda propozycja oceniona w 4 kategoriach: <strong>wymowa</strong> (łatwość
+                po polsku), <strong>oryginalność</strong> (vs. rynek PL), <strong>domeny</strong> (.pl/.com dostępność),
+                <strong>EUIPO Klasa 34</strong> (zdolność patentowa).</p>
+
+            <!-- Top 3 Featured -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+                <!-- VOLTE -->
+                <div style="border:2px solid #2563eb;border-radius:10px;overflow:hidden">
+                    <div class="brand-card" style="background:#0f172a;color:#fff">
+                        <div class="logo-display"
+                            style="color:#60a5fa;font-family:'Inter',sans-serif;letter-spacing:-.05em">VOLTE</div>
+                        <div style="font-size:.65rem;color:#475569;letter-spacing:.15em;text-transform:uppercase">
+                            Specjalistyczny Serwis ESD</div>
+                    </div>
+                    <div style="padding:1.25rem">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="font-bold">Volte</span>
+                            <span
+                                style="background:#2563eb;color:#fff;font-size:.85rem;font-weight:800;padding:.2rem .6rem;border-radius:4px">9/10</span>
+                        </div>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Wymowa PL</span>
+                                <div class="score-bar w-24">
+                                    <div class="score-fill" style="width:100%"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between"><span class="text-slate-500">Oryginalność</span>
+                                <div class="score-bar w-24">
+                                    <div class="score-fill" style="width:95%"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between"><span class="text-slate-500">Domenowalność</span>
+                                <div class="score-bar w-24">
+                                    <div class="score-fill" style="width:85%"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between"><span class="text-slate-500">EUIPO Kl. 34</span>
+                                <div class="score-bar w-24">
+                                    <div class="score-fill" style="width:90%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-3">Od "Volt" — napięcie baterii. Techniczne, krótkie,
+                            europejskie brzmienie. Geometryczne logo z V i T.</p>
+                        <div class="mt-2 flex gap-1 flex-wrap">
+                            <span class="badge">Tech</span><span class="badge">Abstrakt</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NUANCE -->
+                <div style="border:2px solid #6B8E6B;border-radius:10px;overflow:hidden">
+                    <div class="brand-card" style="background:#1a2e1a;color:#fff">
+                        <div class="logo-display"
+                            style="color:#86c886;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:.02em">
+                            Nuance</div>
+                        <div style="font-size:.65rem;color:#475569;letter-spacing:.15em;text-transform:uppercase">Craft
+                            Vape &amp; Longfill Studio</div>
+                    </div>
+                    <div style="padding:1.25rem">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="font-bold">Nuance</span>
+                            <span
+                                style="background:#6B8E6B;color:#fff;font-size:.85rem;font-weight:800;padding:.2rem .6rem;border-radius:4px">9/10</span>
+                        </div>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Wymowa PL</span>
+                                <div class="score-bar w-24">
+                                    <div class="score-fill" style="width:90%;background:#6B8E6B"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between"><span class="text-slate-500">Oryginalność</span>
+                                <div class="score-bar w-24">
+                                    <div class="score-fill" style="width:100%;background:#6B8E6B"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between"><span class="text-slate-500">Domenowalność</span>
+                                <div class="score-bar w-24">
+                                    <div class="score-fill" style="width:80%;background:#6B8E6B"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between"><span class="text-slate-500">EUIPO Kl. 34</span>
+                                <div class="score-bar w-24">
+                                    <div class="score-fill" style="width:95%;background:#6B8E6B"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-3">Ang./fr. "niuans". Idealne dla konesera longfilli. Buduje
+                            aurę doświadczonego sommelier smaku.</p>
+                        <div class="mt-2 flex gap-1 flex-wrap">
+                            <span class="badge">Smak</span><span class="badge">Premium</span><span
+                                class="badge">Boutique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VEYR -->
+                <div style="border:2px solid #B87333;border-radius:10px;overflow:hidden">
+                    <div class="brand-card" style="background:#1c1209;color:#fff">
+                        <div class="logo-display"
+                            style="color:#d4a064;font-family:'Inter',sans-serif;letter-spacing:.08em;font-weight:700">
+                            VEYR</div>
+                        <div style="font-size:.65rem;color:#475569;letter-spacing:.15em;text-transform:uppercase">
+                            Advanced ESD Studio</div>
+                    </div>
+                    <div style="padding:1.25rem">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="font-bold">Veyr</span>
+                            <span
+                                style="background:#B87333;color:#fff;font-size:.85rem;font-weight:800;padding:.2rem .6rem;border-radius:4px">8/10</span>
+                        </div>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Wymowa PL</span>
+                                <div class="score-bar w-24">
+                                    <div class="score-fill" style="width:85%;background:#B87333"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between"><span class="text-slate-500">Oryginalność</span>
+                                <div class="score-bar w-24">
+                                    <div class="score-fill" style="width:100%;background:#B87333"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between"><span class="text-slate-500">Domenowalność</span>
+                                <div class="score-bar w-24">
+                                    <div class="score-fill" style="width:95%;background:#B87333"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between"><span class="text-slate-500">EUIPO Kl. 34</span>
+                                <div class="score-bar w-24">
+                                    <div class="score-fill" style="width:90%;background:#B87333"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-3">Blend "Vape" + "Air". Skandynawskie brzmienie. Wymowa po
+                            polsku: "Wejr". Intrygujące i unikalne.</p>
+                        <div class="mt-2 flex gap-1 flex-wrap">
+                            <span class="badge">Abstrakt</span><span class="badge">Nordic</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pełna tabela rankingowa -->
+            <h4 class="font-semibold mb-4 text-slate-700">Pełny ranking — 25 propozycji (Top 10)</h4>
+            <div class="ch mb-2"><canvas id="namingChart"></canvas></div>
+            <div class="overflow-x-auto mt-6">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b-2 border-slate-200 text-xs text-slate-500 uppercase tracking-wide">
+                            <th class="py-2 text-left">Miejsce</th>
+                            <th class="py-2 text-left">Nazwa</th>
+                            <th class="py-2 text-left">Kategoria</th>
+                            <th class="py-2 text-center">Ocena</th>
+                            <th class="py-2 text-left">Klucz sukcesu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-slate-100 trow">
+                            <td class="py-2 font-bold text-accent" style="color:#2563eb">#1</td>
+                            <td class="py-2 font-bold">Volte</td>
+                            <td class="py-2"><span class="badge">Abstrakt/Tech</span></td>
+                            <td class="py-2 text-center font-bold">9/10</td>
+                            <td class="py-2 text-xs text-slate-500">Krótkie, techniczne, geometryczne logo</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 trow">
+                            <td class="py-2 font-bold" style="color:#2563eb">#2</td>
+                            <td class="py-2 font-bold">Nuance</td>
+                            <td class="py-2"><span class="badge">Smak/Premium</span></td>
+                            <td class="py-2 text-center font-bold">9/10</td>
+                            <td class="py-2 text-xs text-slate-500">Koneser longfilli, sommelier wapowania</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 trow">
+                            <td class="py-2" style="color:#64748b">#3</td>
+                            <td class="py-2 font-bold">VoltLab</td>
+                            <td class="py-2"><span class="badge">Tech/Lab</span></td>
+                            <td class="py-2 text-center font-bold">9/10</td>
+                            <td class="py-2 text-xs text-slate-500">Laboratorium + napięcie, serwis + chemik</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 trow">
+                            <td class="py-2" style="color:#64748b">#4</td>
+                            <td class="py-2 font-bold">Cirrus</td>
+                            <td class="py-2"><span class="badge">Para/Zjawisko</span></td>
+                            <td class="py-2 text-center font-bold">8/10</td>
+                            <td class="py-2 text-xs text-slate-500">Najwyższy typ chmury — lekki ale drapieżny</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 trow">
+                            <td class="py-2" style="color:#64748b">#5</td>
+                            <td class="py-2 font-bold">Veyr</td>
+                            <td class="py-2"><span class="badge">Abstrakt</span></td>
+                            <td class="py-2 text-center font-bold">8/10</td>
+                            <td class="py-2 text-xs text-slate-500">Vape+Air, nordycki, unikatowy w PL</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 trow">
+                            <td class="py-2" style="color:#64748b">#6</td>
+                            <td class="py-2 font-bold">Nimbus</td>
+                            <td class="py-2"><span class="badge">Para/Zjawisko</span></td>
+                            <td class="py-2 text-center font-bold">8/10</td>
+                            <td class="py-2 text-xs text-slate-500">Łacina, klasyczna chmura bez banalności</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 trow">
+                            <td class="py-2" style="color:#64748b">#7</td>
+                            <td class="py-2 font-bold">Aeris</td>
+                            <td class="py-2"><span class="badge">Powietrze</span></td>
+                            <td class="py-2 text-center font-bold">8/10</td>
+                            <td class="py-2 text-xs text-slate-500">Łac. "powietrze", czystość i redukcja szkód</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 trow">
+                            <td class="py-2" style="color:#64748b">#8</td>
+                            <td class="py-2 font-bold">Pulsar</td>
+                            <td class="py-2"><span class="badge">Techno/Zmysły</span></td>
+                            <td class="py-2 text-center font-bold">8/10</td>
+                            <td class="py-2 text-xs text-slate-500">Energia, pulsowanie smaku, mocne brzmienie</td>
+                        </tr>
+                        <tr class="border-b border-slate-100 trow">
+                            <td class="py-2" style="color:#64748b">#9</td>
+                            <td class="py-2 font-bold">OhmPoint</td>
+                            <td class="py-2"><span class="badge">Tech/Serwis</span></td>
+                            <td class="py-2 text-center font-bold">8/10</td>
+                            <td class="py-2 text-xs text-slate-500">Oporność druta, serwis modziarzy (Ω logo)</td>
+                        </tr>
+                        <tr class="trow">
+                            <td class="py-2" style="color:#64748b">#10</td>
+                            <td class="py-2 font-bold">Aethera</td>
+                            <td class="py-2"><span class="badge">Premium/Med.</span></td>
+                            <td class="py-2 text-center font-bold">7/10</td>
+                            <td class="py-2 text-xs text-slate-500">Eter, holistyczność, klient 40+ premium</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SEKCJA 4: PALETY KOLORÓW -->
+        <section class="card">
+            <h3 class="sh"><i class="fa-solid fa-palette"></i>4. Scenariusze Kolorystyczne</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+                <!-- Scenariusz A -->
+                <div>
+                    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem">
+                        <div
+                            style="background:#2563eb;color:#fff;font-size:.65rem;font-weight:700;padding:.25rem .75rem;border-radius:4px;letter-spacing:.08em">
+                            SCENARIUSZ A</div>
+                        <span class="font-bold">Zaufanie &amp; Technologia</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">Dla sklepu z naciskiem na <strong>hardware, serwis i
+                            sprzęt</strong>. Kojarzy się z inżynierią, anodowanym aluminium i precyzją.</p>
+                    <div class="grid grid-cols-3 gap-3 mb-4">
+                        <div>
+                            <div class="swatch" style="background:#2B2B2B;color:#888">WĘGIEL<br>#2B2B2B</div>
+                            <div class="text-xs mt-1 text-slate-500">60% — baza (tło, karty)</div>
+                        </div>
+                        <div>
+                            <div class="swatch" style="background:#486D93;color:#c8d9ea">STAL<br>#486D93</div>
+                            <div class="text-xs mt-1 text-slate-500">30% — nagłówki, ramki</div>
+                        </div>
+                        <div>
+                            <div class="swatch" style="background:#BBBBBB;color:#555">PLATYNA<br>#BBBBBB</div>
+                            <div class="text-xs mt-1 text-slate-500">10% — akcenty, tła</div>
+                        </div>
+                    </div>
+                    <!-- Mockup szyldu A -->
+                    <div style="background:#2B2B2B;border-radius:8px;padding:2rem;text-align:center">
+                        <div
+                            style="font-size:2rem;font-weight:800;color:#fff;letter-spacing:-.04em;font-family:'Inter',sans-serif">
+                            VOLTE</div>
+                        <div
+                            style="font-size:.6rem;color:#486D93;letter-spacing:.2em;text-transform:uppercase;margin-top:.25rem">
+                            Specjalistyczny Serwis ESD</div>
+                        <div style="width:40px;height:2px;background:#486D93;margin:.75rem auto 0"></div>
+                        <div style="font-size:.65rem;color:#666;margin-top:.5rem">Pon–Sob · 10:00–20:00</div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2 text-center">Mockup szyldu — Scenariusz A: Volte</p>
+                </div>
+
+                <!-- Scenariusz B -->
+                <div>
+                    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem">
+                        <div
+                            style="background:#6B8E6B;color:#fff;font-size:.65rem;font-weight:700;padding:.25rem .75rem;border-radius:4px;letter-spacing:.08em">
+                            SCENARIUSZ B</div>
+                        <span class="font-bold">Rzemiosło &amp; Laboratorium Smaku</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-4">Dla sklepu z naciskiem na <strong>longfille, mixology i
+                            artystyczne smaki</strong>. Kojarzy się z rzemiosłem, destylacją i Nature.</p>
+                    <div class="grid grid-cols-3 gap-3 mb-4">
+                        <div>
+                            <div class="swatch" style="background:#6B8E6B;color:#c8e8c8">SZAŁWIA<br>#6B8E6B</div>
+                            <div class="text-xs mt-1 text-slate-500">60% — baza (tło, karty)</div>
+                        </div>
+                        <div>
+                            <div class="swatch" style="background:#B87333;color:#f5d9b0">MIEDŹ<br>#B87333</div>
+                            <div class="text-xs mt-1 text-slate-500">30% — akcenty, ramki</div>
+                        </div>
+                        <div>
+                            <div class="swatch" style="background:#F5F5F0;color:#999">ECRU<br>#F5F5F0</div>
+                            <div class="text-xs mt-1 text-slate-500">10% — tła, przestrzeń</div>
+                        </div>
+                    </div>
+                    <!-- Mockup szyldu B -->
+                    <div
+                        style="background:#F5F5F0;border-radius:8px;padding:2rem;text-align:center;border:1px solid #e2d8c8">
+                        <div
+                            style="font-size:2rem;font-weight:600;color:#1a2e1a;letter-spacing:.02em;font-family:'Inter',sans-serif">
+                            Nuance</div>
+                        <div
+                            style="font-size:.6rem;color:#B87333;letter-spacing:.2em;text-transform:uppercase;margin-top:.25rem">
+                            Craft Vape &amp; Longfill Studio</div>
+                        <div style="width:40px;height:2px;background:#B87333;margin:.75rem auto 0"></div>
+                        <div style="font-size:.65rem;color:#8a7a6a;margin-top:.5rem">Pon–Sob · 10:00–20:00</div>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2 text-center">Mockup szyldu — Scenariusz B: Nuance</p>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <h4 class="font-semibold mb-3 text-slate-700">Porównanie psychologiczne palet</h4>
+                <div class="ch"><canvas id="colorPsychChart"></canvas></div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 5: IDENTYFIKACJA WIZUALNA -->
+        <section class="card">
+            <h3 class="sh"><i class="fa-solid fa-layer-group"></i>5. Elementy Kompletnej Identyfikacji Wizualnej</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h4 class="font-semibold mb-4">Co musi zawierać brandbook (3–8k PLN)</h4>
+                    <div class="space-y-3">
+                        <div
+                            style="border:1px solid #e2e8f0;border-radius:8px;padding:1rem;display:flex;gap:1rem;align-items:flex-start">
+                            <div
+                                style="width:2rem;height:2rem;background:#2563eb;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                <i class="fa-solid fa-signature" style="color:#fff;font-size:.75rem"></i></div>
+                            <div>
+                                <div class="font-semibold text-sm">Logo (3 wersje)</div>
+                                <div class="text-xs text-slate-500">Poziome (szyld), pionowe (instagram), ikona
+                                    standalone (favicon, naklejka)</div>
+                            </div>
+                        </div>
+                        <div
+                            style="border:1px solid #e2e8f0;border-radius:8px;padding:1rem;display:flex;gap:1rem;align-items:flex-start">
+                            <div
+                                style="width:2rem;height:2rem;background:#2563eb;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                <i class="fa-solid fa-font" style="color:#fff;font-size:.75rem"></i></div>
+                            <div>
+                                <div class="font-semibold text-sm">Typografia</div>
+                                <div class="text-xs text-slate-500"><strong>Heading:</strong> Poppins 700 &mdash;
+                                    <strong>Body:</strong> Source Sans 3 400/600</div>
+                            </div>
+                        </div>
+                        <div
+                            style="border:1px solid #e2e8f0;border-radius:8px;padding:1rem;display:flex;gap:1rem;align-items:flex-start">
+                            <div
+                                style="width:2rem;height:2rem;background:#2563eb;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                <i class="fa-solid fa-store" style="color:#fff;font-size:.75rem"></i></div>
+                            <div>
+                                <div class="font-semibold text-sm">Szyld zewnętrzny (~2 500–3 500 PLN)</div>
+                                <div class="text-xs text-slate-500">Dibond matowy, frezowane litery "halo-lit" z akrylu
+                                    — podświetlenie konturowe nocą</div>
+                            </div>
+                        </div>
+                        <div
+                            style="border:1px solid #e2e8f0;border-radius:8px;padding:1rem;display:flex;gap:1rem;align-items:flex-start">
+                            <div
+                                style="width:2rem;height:2rem;background:#2563eb;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                <i class="fa-solid fa-window-maximize" style="color:#fff;font-size:.75rem"></i></div>
+                            <div>
+                                <div class="font-semibold text-sm">Witryna — folia mrożona (~800 PLN)</div>
+                                <div class="text-xs text-slate-500">Półprzepuszczalna folia piaskowana do 2m — elegancja
+                                    + obowiązkowe +18</div>
+                            </div>
+                        </div>
+                        <div
+                            style="border:1px solid #e2e8f0;border-radius:8px;padding:1rem;display:flex;gap:1rem;align-items:flex-start">
+                            <div
+                                style="width:2rem;height:2rem;background:#2563eb;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                <i class="fa-solid fa-bag-shopping" style="color:#fff;font-size:.75rem"></i></div>
+                            <div>
+                                <div class="font-semibold text-sm">Opakowania (~300–500 PLN)</div>
+                                <div class="text-xs text-slate-500">Torby kraft + pieczątka drewniana — "tactile design"
+                                    budujący rzemieślniczy wizerunek</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Kosztorys brandingu startowego</h4>
+                    <div class="ch mb-4"><canvas id="budgetChart"></canvas></div>
+                    <div
+                        style="background:#fff5f5;border-left:3px solid #dc2626;padding:1rem;border-radius:0 6px 6px 0">
+                        <div class="font-semibold text-sm">Czego kategorycznie NIE robić</div>
+                        <ul class="text-xs text-slate-600 mt-2 space-y-1">
+                            <li><i class="fa-solid fa-xmark text-red-500 mr-1"></i>Logo producenta sprzętu (OXVA, SMOK)
+                                na szybie = kara Sanepid</li>
+                            <li><i class="fa-solid fa-xmark text-red-500 mr-1"></i>Hasła reklamowe na fasadzie
+                                ("Najlepsze liquidy w Luboniu")</li>
+                            <li><i class="fa-solid fa-xmark text-red-500 mr-1"></i>Świecący neon "VAPE SHOP" — to
+                                reklama produktu</li>
+                            <li><i class="fa-solid fa-xmark text-red-500 mr-1"></i>Naklejki z opakowaniami produktów na
+                                witrynie</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 6: REKOMENDACJA KOŃCOWA -->
+        <section class="card">
+            <h3 class="sh"><i class="fa-solid fa-trophy"></i>6. Rekomendacja — Gotowy Scenariusz Brandingowy</h3>
+
+            <div style="background:#0f172a;border-radius:12px;padding:2.5rem;margin-bottom:2rem;color:#fff">
+                <div
+                    style="font-size:.65rem;color:#2563eb;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.75rem;font-weight:700">
+                    Rekomendowany Scenariusz</div>
+                <div style="font-size:2.5rem;font-weight:800;letter-spacing:-.04em;color:#fff;line-height:1">VOLTE</div>
+                <div
+                    style="font-size:.75rem;color:#475569;letter-spacing:.15em;text-transform:uppercase;margin-top:.35rem">
+                    + Subbranding: "Advanced ESD Studio &middot; Luboń"</div>
+                <div
+                    style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-top:2rem">
+                    <div
+                        style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:1rem">
+                        <div style="font-size:.6rem;color:#64748b;text-transform:uppercase;letter-spacing:.1em">Paleta
+                            baza</div>
+                        <div style="font-size:.95rem;font-weight:700;margin-top:.25rem">#2B2B2B Węgiel</div>
+                    </div>
+                    <div
+                        style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:1rem">
+                        <div style="font-size:.6rem;color:#64748b;text-transform:uppercase;letter-spacing:.1em">Akcent
+                            30%</div>
+                        <div style="font-size:.95rem;font-weight:700;margin-top:.25rem;color:#60a5fa">#486D93 Stal</div>
+                    </div>
+                    <div
+                        style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:1rem">
+                        <div style="font-size:.6rem;color:#64748b;text-transform:uppercase;letter-spacing:.1em">Heading
+                            Font</div>
+                        <div style="font-size:.95rem;font-weight:700;margin-top:.25rem">Poppins 800</div>
+                    </div>
+                    <div
+                        style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:1rem">
+                        <div style="font-size:.6rem;color:#64748b;text-transform:uppercase;letter-spacing:.1em">Body
+                            Font</div>
+                        <div style="font-size:.95rem;font-weight:700;margin-top:.25rem">Source Sans 3</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div style="border:1px solid #e2e8f0;border-radius:8px;padding:1.25rem">
+                    <div class="font-semibold mb-2"><i class="fa-solid fa-circle-check text-green-600 mr-2"></i>Dlaczego
+                        Volte wygrywa</div>
+                    <ul class="text-sm text-slate-600 space-y-1">
+                        <li>- Krótkie, mocne — "byłem w Volte"</li>
+                        <li>- V+T to twarde, zapamiętywalnie spółgłoski</li>
+                        <li>- Geometryczne logo z kątem/cięciem litery V</li>
+                        <li>- Brak kolizji EUIPO w Klasie 34</li>
+                        <li>- volte.pl prawdopodobnie dostępne</li>
+                    </ul>
+                </div>
+                <div style="border:1px solid #e2e8f0;border-radius:8px;padding:1.25rem">
+                    <div class="font-semibold mb-2"><i class="fa-solid fa-circle-check text-green-600 mr-2"></i>Szyld
+                        zewnętrzny</div>
+                    <ul class="text-sm text-slate-600 space-y-1">
+                        <li>- Dibond matowy antracyt</li>
+                        <li>- Litery halo-lit z akrylu (nocna iluminacja)</li>
+                        <li>- Folia mrożona na witrynie — brak ekspozycji</li>
+                        <li>- Obowiązkowe "+18" w stylu brandbooka</li>
+                        <li>- Brak logo producenta na fasadzie</li>
+                    </ul>
+                </div>
+                <div style="border:1px solid #e2e8f0;border-radius:8px;padding:1.25rem">
+                    <div class="font-semibold mb-2"><i
+                            class="fa-solid fa-circle-check text-green-600 mr-2"></i>Pozycjonowanie vs. Liquider</div>
+                    <ul class="text-sm text-slate-600 space-y-1">
+                        <li>- Liquider: masowy, neonowy, krzykliwy</li>
+                        <li>- Volte: spokojny, ekspercki, butikowy</li>
+                        <li>- Liquider: wyspa w CH (pośpiech)</li>
+                        <li>- Volte: stacjonarny lokal (czas i rozmowa)</li>
+                        <li>- Liquider: klient 18-25 z impulsu</li>
+                        <li>- Volte: klient 25-40 szukający eksperta</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer
+        style="background:#0f172a;color:#64748b;padding:2.5rem 1rem;text-align:center;font-size:.85rem;border-top:1px solid #1e293b;margin-top:3rem">
+        <p style="font-weight:600;margin-bottom:.4rem;color:#e2e8f0">&copy; 2026 Raport Brandingowy: Vape Shop Luboń
+            &middot; Na podstawie analizy rynku PL i badania Deep Research</p>
+        <p style="font-size:.75rem">Dane brandingowe na podstawie analizy konkurencji, psychologii kolorów i trendów EU
+            2025–2026. Oceny EUIPO mają charakter informacyjny — przed rejestracją wymagana weryfikacja prawna.</p>
+    </footer>
+
+    <script>
+        const P = { dark: '#1e3a8a', blue: '#2563eb', light: '#bfdbfe', muted: '#e2e8f0', red: '#dc2626', green: '#6B8E6B', copper: '#B87333', text: '#1e293b' };
+        Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+        Chart.defaults.font.size = 12;
+        Chart.defaults.color = '#64748b';
+        const tt = { backgroundColor: '#0f172a', titleColor: '#f1f5f9', bodyColor: '#cbd5e1', padding: 10, cornerRadius: 6 };
+
+        // Competitor scores
+        new Chart(document.getElementById('compScoreChart'), { type: 'bar', data: { labels: ['Liquider', 'iSmoking', 'Cloudshop', 'VapeCity', 'VapeKing'], datasets: [{ label: 'Ocena wizerunku (1-10)', data: [6.5, 7, 6, 7.5, 4], backgroundColor: [P.dark, P.blue, P.blue, P.blue, P.red], borderRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { display: false }, tooltip: tt }, scales: { x: { beginAtZero: true, max: 10, grid: { color: '#f1f5f9' } }, y: { grid: { display: false } } } } });
+
+        // Naming chart
+        new Chart(document.getElementById('namingChart'), { type: 'bar', data: { labels: ['Volte', 'Nuance', 'VoltLab', 'Cirrus', 'Veyr', 'Nimbus', 'Aeris', 'Pulsar', 'OhmPoint', 'Aethera'], datasets: [{ label: 'Ocena (1-10)', data: [9, 9, 9, 8, 8, 8, 8, 8, 8, 7], backgroundColor: [P.dark, P.green, P.dark, P.blue, P.copper, P.blue, P.blue, P.blue, P.blue, '#94a3b8'], borderRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: tt }, scales: { y: { beginAtZero: false, min: 6, max: 10, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } } });
+
+        // Color psychology radar
+        new Chart(document.getElementById('colorPsychChart'), { type: 'radar', data: { labels: ['Zaufanie', 'Eksperckość', 'Intymność', 'Nowoczesność', 'Rzemiosło', 'Czytelność szyldu'], datasets: [{ label: 'Scenariusz A: Tech/Węgiel', data: [9, 9, 6, 9, 5, 8], borderColor: P.dark, backgroundColor: 'rgba(30,58,138,.1)', borderWidth: 2 }, { label: 'Scenariusz B: Craft/Szałwia', data: [7, 8, 9, 6, 10, 7], borderColor: P.green, backgroundColor: 'rgba(107,142,107,.1)', borderWidth: 2 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' }, tooltip: tt }, scales: { r: { min: 0, max: 10, ticks: { display: false }, grid: { color: '#e2e8f0' } } } } });
+
+        // Budget chart
+        new Chart(document.getElementById('budgetChart'), { type: 'doughnut', data: { labels: ['Brandbook / Logo (freelancer)', 'Szyld zewnętrzny (halo-lit)', 'Folia witryna + +18', 'Torby kraft + pieczątka', 'T-shirty pracowników', 'Rezerwa'], datasets: [{ data: [2500, 3000, 900, 400, 400, 800], backgroundColor: [P.dark, P.blue, P.light, '#94a3b8', '#cbd5e1', '#f1f5f9'], borderWidth: 3, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom', labels: { padding: 12, font: { size: 11 } } }, tooltip: { ...tt, callbacks: { label: ctx => `${ctx.label}: ${ctx.raw.toLocaleString()} PLN` } } } } });
+    </script>
+</body>
+
+</html>

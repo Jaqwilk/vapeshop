@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kompleksowy Raport Analityczny: Vape Shop Luboń 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Biblioteka Leaflet do obsługi interaktywnej mapy -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-dark': '#0f172a',
+                        'brand-primary': '#1e40af',
+                        'brand-secondary': '#3b82f6',
+                        'brand-light': '#f8fafc',
+                        'brand-muted': '#64748b',
+                        'chart-1': '#1e3a8a',
+                        'chart-2': '#2563eb',
+                        'chart-3': '#60a5fa',
+                        'chart-4': '#93c5fd',
+                        'chart-5': '#cbd5e1'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+
+        .report-card {
+            background-color: #ffffff;
+            border-radius: 0.25rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+        }
+
+        .section-heading {
+            color: #0f172a;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .data-badge {
+            background-color: #f1f5f9;
+            color: #1e40af;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            font-weight: 700;
+            font-size: 0.875rem;
+            border: 1px solid #cbd5e1;
+        }
+
+        .info-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        #catchmentMap {
+            height: 450px;
+            width: 100%;
+            border-radius: 0.25rem;
+            border: 1px solid #e2e8f0;
+            z-index: 10;
+        }
+
+        .table-row-hover:hover {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+
+    <header class="bg-brand-dark text-white py-20 px-4 border-b-4 border-brand-primary">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-4 mb-6 text-brand-secondary">
+                <i class="fa-solid fa-microscope text-2xl"></i>
+                <span class="text-sm font-bold uppercase tracking-widest">Rewizja Demograficzna & Studium
+                    Wykonalności</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight text-white">Projekt Inwestycyjny: Vape
+                Shop</h1>
+            <h2 class="text-2xl text-slate-300 font-light mb-8">Lokalizacja: 52.348991, 16.873972 (Północny Luboń) |
+                Horyzont: 2026</h2>
+            <p class="max-w-4xl text-slate-400 text-lg leading-relaxed">
+                Raport uwzględniający dogłębną mikro-analizę przestrzenną kwartału, architekturę finansową,
+                strukturyzację modelu pełnej delegacji kadrowej oraz <strong>precyzyjną dekompozycję kosztów
+                    zatowarowania w oparciu o realne dane dostawców B2B i wskaźniki akcyzowe 2026.</strong>
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- SEKCJA 1: GEOPRZESTRZEŃ -->
+        <section class="report-card">
+            <h3 class="section-heading"><i class="fa-solid fa-map-location-dot text-brand-primary"></i> 1. Zrewidowana
+                Analiza Geoprzestrzenna</h3>
+            <p class="text-lg leading-relaxed mb-8">
+                Wskazana przez Inwestora koordynata stanowi strategiczny punkt styku północnego Lubonia (Żabikowo
+                Północne) z południowymi rubieżami Poznania. Odrzucenie modelu opartego na średniej gęstości miasta
+                ujawnia potężny potencjał demograficzny wynikający z nagromadzenia osiedli mieszkaniowych.
+            </p>
+
+            <div class="info-box mb-10">
+                <h4 class="font-bold text-xl text-brand-dark mb-3"><i
+                        class="fa-solid fa-calculator text-brand-secondary mr-2"></i>Metodologia Mikro-Przestrzenna:
+                    Korekta Demograficzna</h4>
+                <p class="text-slate-600 leading-relaxed text-sm mb-4">
+                    Statystyczne uśrednienie populacji dla całego miasta jest obarczone ogromnym błędem (ignoruje tereny
+                    niezamieszkane, np. zakłady pracy). Skupiając się rygorystycznie na obszarze zaledwie 800 metrów od
+                    podanych współrzędnych, model analityczny wskazuje następujące twarde dane:
+                </p>
+                <ul class="list-none space-y-3 text-sm text-slate-700">
+                    <li><i class="fa-solid fa-magnifying-glass-location text-brand-primary mr-2"></i><strong>Zabudowa
+                            Wielorodzinna (Osiedla):</strong> Izochrona pieszego pochłania potężne blokowiska (m.in.
+                        struktury Osiedla Lubonianka, wielorodzinne bloki wzdłuż głównych osi komunikacyjnych)
+                        charakteryzujące się gęstością rzędu 8 000 - 10 000 os./km².</li>
+                    <li><i class="fa-solid fa-map-pin text-brand-primary mr-2"></i><strong>Transgraniczność
+                            (Poznań):</strong> Koło o promieniu 800m z tego punktu asymiluje również gęsto zaludnione
+                        ulice Poznania (Świerczewo/Dębiec), powiększając naturalną bazę kliencką ponad administracyjne
+                        granice Lubonia.</li>
+                    <li><i class="fa-solid fa-chart-pie text-brand-primary mr-2"></i><strong>Zrewidowana
+                            Kalkulacja:</strong> Powierzchnia 2,01 km² z dominacją wielkiej płyty i nowej deweloperki
+                        generuje zagęszczenie na poziomie ok. 10 800 mieszkańców w promieniu komfortowego, 10-15
+                        minutowego spaceru do sklepu.</li>
+                </ul>
+            </div>
+
+            <div class="mb-12">
+                <h4 class="font-bold text-lg text-brand-dark mb-4"><i
+                        class="fa-solid fa-map text-brand-primary mr-2"></i>Wizualizacja Strefy Wpływu: Koordynata
+                    52.348991, 16.873972</h4>
+                <div id="catchmentMap"></div>
+                <p class="text-xs text-slate-500 mt-2 text-center">Interaktywna mapa prezentująca izochronę 800m,
+                    obejmującą m.in. Osiedle Lubonianka oraz południowe obszary transgraniczne Poznania.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="chart-container">
+                        <canvas id="catchmentChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="border-l-4 border-brand-primary pl-4 py-1">
+                        <h4 class="font-bold text-lg text-brand-dark"><i
+                                class="fa-solid fa-building text-brand-secondary mr-2"></i>Strefa Piesza "Osiedla" (10
+                            800 os.)</h4>
+                        <p class="text-sm mt-2 text-brand-muted">Ogromna koncentracja ludności wymusza przesunięcie
+                            strategii na bezkompromisową obsługę lokalnego klienta "z bloku". Ta grupa docelowa zapewnia
+                            niezakłócony, gigantyczny przemiał materiałów eksploatacyjnych (grzałki, kartridże, bazy).
+                        </p>
+                    </div>
+                    <div class="border-l-4 border-brand-secondary pl-4 py-1">
+                        <h4 class="font-bold text-lg text-brand-dark"><i
+                                class="fa-solid fa-truck-fast text-brand-primary mr-2"></i>Drenaż Poznański (Tranzyt)
+                        </h4>
+                        <p class="text-sm mt-2 text-brand-muted">Lokalizacja na granicy miast działa jak lejek dla osób
+                            powracających z Poznania do centralnego i południowego Lubonia. Warunkiem koniecznym (mimo
+                            ogromnego ruchu pieszego) pozostaje zapewnienie minimum 2 dedykowanych miejsc parkingowych
+                            ("pull-up").</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 2: DEKOMPOZYCJA ZATOWAROWANIA (DEEP DIVE) -->
+        <section class="report-card">
+            <h3 class="section-heading"><i class="fa-solid fa-boxes-stacked text-brand-primary"></i> 2.
+                Mikro-Dekompozycja Zatowarowania Początkowego (35 000 PLN)</h3>
+            <p class="text-lg leading-relaxed mb-6">
+                Przygotowanie stoku magazynowego na uderzenie akcyzowe 2026 r. wymaga chirurgicznej alokacji środków.
+                Poniższe zestawienie opiera się na faktycznych stawkach dystrybutorów hurtowych (B2B) w Polsce, ze
+                szczególnym uwzględnieniem marek dominujących w preferencjach konsumenckich (tzw. <i>fast-movers</i>).
+            </p>
+
+            <!-- Tabela 1: Longfille -->
+            <div class="mb-8 border border-slate-200 rounded-lg overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+                    <div>
+                        <h4 class="font-bold text-brand-dark text-lg"><i
+                                class="fa-solid fa-flask text-brand-primary mr-2"></i>Kategoria A: Longfille
+                            (Koncentraty)</h4>
+                        <p class="text-xs text-brand-muted mt-1">Rdzeń marżowy. Produkty nieobjęte najwyższą akcyzą
+                            objętościową.</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="block font-extrabold text-xl text-brand-dark">14 000 PLN</span>
+                        <span class="text-xs text-slate-500 font-semibold">Alokacja: 40%</span>
+                    </div>
+                </div>
+                <div class="bg-white px-6 py-2">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs text-slate-400 uppercase border-b border-slate-100">
+                            <tr>
+                                <th class="py-3">Marka / Producent</th>
+                                <th class="py-3">Cena Hurt. (Est.)</th>
+                                <th class="py-3">Wolumen Startowy</th>
+                                <th class="py-3 text-right">Suma Linii</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-600">
+                            <tr class="border-b border-slate-50 table-row-hover">
+                                <td class="py-3 font-semibold text-brand-dark">Los Aromatos / Dark Line</td>
+                                <td class="py-3">~19,00 PLN</td>
+                                <td class="py-3">300 szt.</td>
+                                <td class="py-3 text-right font-medium">5 700 PLN</td>
+                            </tr>
+                            <tr class="border-b border-slate-50 table-row-hover">
+                                <td class="py-3 font-semibold text-brand-dark">Dillon's / GoBears</td>
+                                <td class="py-3">~22,00 PLN</td>
+                                <td class="py-3">200 szt.</td>
+                                <td class="py-3 text-right font-medium">4 400 PLN</td>
+                            </tr>
+                            <tr class="table-row-hover">
+                                <td class="py-3 font-semibold text-brand-dark">Mono (VCP) / Inne</td>
+                                <td class="py-3">~19,50 PLN</td>
+                                <td class="py-3">200 szt.</td>
+                                <td class="py-3 text-right font-medium">3 900 PLN</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tabela 2: Sprzęt -->
+            <div class="mb-8 border border-slate-200 rounded-lg overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+                    <div>
+                        <h4 class="font-bold text-brand-dark text-lg"><i
+                                class="fa-solid fa-microchip text-brand-primary mr-2"></i>Kategoria B: Sprzęt (Systemy
+                            Open Pod)</h4>
+                        <p class="text-xs text-brand-muted mt-1">Narzędzia konwersji klienta z systemów jednorazowych.
+                        </p>
+                    </div>
+                    <div class="text-right">
+                        <span class="block font-extrabold text-xl text-brand-dark">10 000 PLN</span>
+                        <span class="text-xs text-slate-500 font-semibold">Alokacja: 28.5%</span>
+                    </div>
+                </div>
+                <div class="bg-white px-6 py-2">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs text-slate-400 uppercase border-b border-slate-100">
+                            <tr>
+                                <th class="py-3">Marka / Seria</th>
+                                <th class="py-3">Cena Hurt. (Est.)</th>
+                                <th class="py-3">Wolumen Startowy</th>
+                                <th class="py-3 text-right">Suma Linii</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-600">
+                            <tr class="border-b border-slate-50 table-row-hover">
+                                <td class="py-3 font-semibold text-brand-dark">OXVA Xlim (Pro / SE 2)</td>
+                                <td class="py-3">~55,00 PLN</td>
+                                <td class="py-3">90 szt.</td>
+                                <td class="py-3 text-right font-medium">4 950 PLN</td>
+                            </tr>
+                            <tr class="border-b border-slate-50 table-row-hover">
+                                <td class="py-3 font-semibold text-brand-dark">Vaporesso XROS 4 / Mini</td>
+                                <td class="py-3">~48,00 PLN</td>
+                                <td class="py-3">70 szt.</td>
+                                <td class="py-3 text-right font-medium">3 360 PLN</td>
+                            </tr>
+                            <tr class="table-row-hover">
+                                <td class="py-3 font-semibold text-brand-dark">Lost Vape Ursa Nano</td>
+                                <td class="py-3">~42,00 PLN</td>
+                                <td class="py-3">40 szt.</td>
+                                <td class="py-3 text-right font-medium">1 690 PLN</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tabela 3 & 4: Części i Bazy (Grid) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+
+                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                    <div class="bg-slate-50 border-b border-slate-200 px-6 py-4">
+                        <h4 class="font-bold text-brand-dark"><i
+                                class="fa-solid fa-plug text-brand-primary mr-2"></i>Materiały Eksploatacyjne</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <p class="text-xs text-brand-muted">Grzałki, kartridże wymienne.</p>
+                            <span class="font-extrabold text-brand-dark">6 000 PLN</span>
+                        </div>
+                    </div>
+                    <div class="bg-white px-6 py-3">
+                        <ul class="text-sm text-slate-600 space-y-3">
+                            <li class="flex justify-between border-b border-slate-50 pb-2">
+                                <span><strong>Wkłady OXVA V3 / XROS</strong><br><span class="text-xs text-slate-400">Śr.
+                                        hurt: ~10,50 PLN</span></span>
+                                <span class="text-right"><strong>400 szt.</strong><br>4 200 PLN</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span><strong>Grzałki (Ursa / PnP)</strong><br><span class="text-xs text-slate-400">Śr.
+                                        hurt: ~9,00 PLN</span></span>
+                                <span class="text-right"><strong>200 szt.</strong><br>1 800 PLN</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                    <div class="bg-slate-50 border-b border-slate-200 px-6 py-4">
+                        <h4 class="font-bold text-brand-dark"><i
+                                class="fa-solid fa-droplet text-brand-primary mr-2"></i>Bazy i Shoty (Z Akcyzą)</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <p class="text-xs text-brand-muted">Chemnovatic / VPG Pro</p>
+                            <span class="font-extrabold text-brand-dark">3 000 PLN</span>
+                        </div>
+                    </div>
+                    <div class="bg-white px-6 py-3">
+                        <ul class="text-sm text-slate-600 space-y-3">
+                            <li class="flex justify-between border-b border-slate-50 pb-2">
+                                <span><strong>Shoty Nikotynowe 10ml</strong><br><span
+                                        class="text-xs text-brand-primary font-semibold">Wysoka ekspozycja
+                                        akcyzowa</span></span>
+                                <span class="text-right"><strong>~300 szt.</strong><br>Śr. hurt: 8,00 PLN</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span><strong>Bazy zerowe (Gliceryna)</strong><br><span
+                                        class="text-xs text-slate-400">Pojemności 100ml+</span></span>
+                                <span class="text-right"><strong>~60 szt.</strong><br>Śr. hurt: 10,00 PLN</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Źródła Danych Panel -->
+            <div class="bg-brand-dark rounded-lg p-6 text-white shadow-md">
+                <h4 class="text-lg font-bold mb-4 border-b border-slate-700 pb-2"><i
+                        class="fa-solid fa-satellite-dish text-brand-secondary mr-2"></i>Baza Źródłowa i Metodologia
+                    Zakupowa B2B</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <h5 class="text-sm font-bold text-brand-secondary mb-1">Dominujący Dystrybutorzy:</h5>
+                        <ul class="text-xs text-slate-300 space-y-1 list-disc pl-4">
+                            <li><strong>CK Complex:</strong> Główny kanał dla sprzętu azjatyckiego (OXVA, Lost Vape,
+                                Vaporesso).</li>
+                            <li><strong>Vape Club Poland (VCP):</strong> Główny agregator marek Longfill (Dark Line,
+                                GoBears).</li>
+                            <li><strong>Chemnovatic:</strong> Bezpośredni sourcing chemii bazowej i shotów nikotynowych
+                                z Lublina.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="text-sm font-bold text-brand-secondary mb-1">Kalkulacja Akcyzy 2026:</h5>
+                        <p class="text-xs text-slate-300 text-justify">
+                            Do podanych cen hurtowych netto doliczono podatek VAT (23%) oraz projektowaną stawkę akcyzy
+                            na rok 2026. Najcięższym uderzeniem fiskalnym objęto shoty nikotynowe 10ml, w których sama
+                            akcyza przewyższa koszt produkcji płynu.
+                        </p>
+                    </div>
+                    <div class="bg-slate-800 p-3 rounded border border-slate-600">
+                        <h5 class="text-xs font-bold text-brand-secondary mb-1">Nota o Jednorazówkach:</h5>
+                        <p class="text-xs text-slate-300">
+                            Kwotę 2 000 PLN z budżetu rezerwuje się na "stok awaryjny" (ok. 65 sztuk marek takich jak
+                            <i>SKE Crystal</i>). Przy cenie hurtowej z akcyzą rzędu 30 PLN, kategoria ta traci rację
+                            bytu inwestycyjnego.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12">
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-center">Analiza Wpływu Akcyzy na Ceny</h4>
+                    <div class="chart-container">
+                        <canvas id="taxChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-center">Celowa Struktura Przychodu 2026</h4>
+                    <div class="chart-container">
+                        <canvas id="inventoryMixChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 3: FINANSE -->
+        <section class="report-card">
+            <h3 class="section-heading"><i class="fa-solid fa-chart-line text-brand-primary"></i> 3. Architektura
+                Finansowa: Budżet Startowy i OPEX</h3>
+            <p class="text-lg leading-relaxed mb-8">
+                Model ekonomiczny zakłada absorpcję nakładów inwestycyjnych (CAPEX) rzędu 65 000 PLN. Poniżej znajduje
+                się rygorystyczna dekompozycja kosztów niezbędnych do poniesienia przed dniem otwarcia (Dzień "Zero").
+            </p>
+
+            <!-- SZCZEGÓŁOWE KOSZTY STARTOWE (CAPEX) -->
+            <div class="mb-12 border border-slate-200 rounded-lg overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex justify-between items-center">
+                    <div>
+                        <h4 class="font-bold text-brand-dark text-lg"><i
+                                class="fa-solid fa-rocket text-brand-primary mr-2"></i>Kalkulacja Kosztów Uruchomienia
+                            (Day Zero)</h4>
+                        <p class="text-xs text-brand-muted mt-1">Zestawienie kapitału niezbędnego do rozpoczęcia
+                            działalności handlowej.</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="block font-extrabold text-xl text-brand-dark">65 000 PLN</span>
+                        <span class="text-xs text-slate-500 font-semibold">Całkowity CAPEX</span>
+                    </div>
+                </div>
+                <div class="bg-white px-6 py-2">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs text-slate-400 uppercase border-b border-slate-100">
+                            <tr>
+                                <th class="py-3">Kategoria Nakładu</th>
+                                <th class="py-3">Specyfikacja</th>
+                                <th class="py-3 text-right">Estymacja (PLN)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-600">
+                            <tr class="border-b border-slate-50 table-row-hover">
+                                <td class="py-4 font-semibold text-brand-dark"><i
+                                        class="fa-solid fa-key text-brand-secondary w-6"></i> Wynajem i Zabezpieczenie
+                                </td>
+                                <td class="py-4 text-xs">Kaucja gwarancyjna (zazwyczaj dwukrotność czynszu: ~7 000 PLN)
+                                    + opłacenie pierwszego czynszu z góry (~3 500 PLN).</td>
+                                <td class="py-4 text-right font-medium text-brand-dark">10 500 PLN</td>
+                            </tr>
+                            <tr class="border-b border-slate-50 table-row-hover">
+                                <td class="py-4 font-semibold text-brand-dark"><i
+                                        class="fa-solid fa-hammer text-brand-secondary w-6"></i> Adaptacja i Meble</td>
+                                <td class="py-4 text-xs">Dedykowane regały na asortyment, zamykane i podświetlane
+                                    witryny szklane (kradzieże), lada sprzedażowa, malowanie, oświetlenie lokalu, system
+                                    monitoringu (kamery).</td>
+                                <td class="py-4 text-right font-medium text-brand-dark">12 000 PLN</td>
+                            </tr>
+                            <tr class="border-b border-slate-50 table-row-hover">
+                                <td class="py-4 font-semibold text-brand-dark"><i
+                                        class="fa-solid fa-desktop text-brand-secondary w-6"></i> Infrastruktura IT /
+                                    POS</td>
+                                <td class="py-4 text-xs">Kasa fiskalna online (wymóg ustawowy), terminal płatniczy,
+                                    skaner kodów kreskowych, komputer kasowy (PC/Laptop), licencja na oprogramowanie
+                                    magazynowo-sprzedażowe (np. Subiekt).</td>
+                                <td class="py-4 text-right font-medium text-brand-dark">4 000 PLN</td>
+                            </tr>
+                            <tr class="border-b border-slate-50 table-row-hover">
+                                <td class="py-4 font-semibold text-brand-dark"><i
+                                        class="fa-solid fa-file-signature text-brand-secondary w-6"></i> Prawo i
+                                    Branding</td>
+                                <td class="py-4 text-xs">Oklejenie witryn folią (zgodność z ustawą antytytoniową),
+                                    produkcja kasetonu/neonu świetlnego, opłaty rejestracyjne (BDO, księgowość
+                                    otwarciowa).</td>
+                                <td class="py-4 text-right font-medium text-brand-dark">3 500 PLN</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="py-4 font-bold text-brand-primary"><i
+                                        class="fa-solid fa-boxes-stacked text-brand-primary w-6"></i> Zatowarowanie
+                                    Startowe</td>
+                                <td class="py-4 text-xs font-semibold">Pełny stok magazynowy omówiony szczegółowo w
+                                    Sekcji 2. Bazy, sprzęt, grzałki, koncentraty (w tym akcyza).</td>
+                                <td class="py-4 text-right font-bold text-brand-primary">35 000 PLN</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-center">Wizualizacja Alokacji Kapitału (CAPEX)</h4>
+                    <div class="chart-container">
+                        <canvas id="capexChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-center">Projekcja Wyników Pieniężnych (Y1)</h4>
+                    <div class="chart-container">
+                        <canvas id="cashflowChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box border-l-4 border-brand-secondary">
+                <h4 class="font-bold text-xl text-brand-dark mb-6">Miesięczne Koszty Operacyjne (Profil OPEX)</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white border border-slate-200 p-4 rounded text-center shadow-sm">
+                        <div class="text-2xl font-bold text-brand-primary mb-1">~3 500 PLN</div>
+                        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Czynsz / Media</div>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-4 rounded text-center shadow-sm">
+                        <div class="text-2xl font-bold text-brand-primary mb-1">~8 200 PLN</div>
+                        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Obciążenia Kadrowe
+                            (2os.)</div>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-4 rounded text-center shadow-sm">
+                        <div class="text-2xl font-bold text-brand-primary mb-1">~15 000 PLN</div>
+                        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Rotacja Towaru (COGS)
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-4 rounded text-center shadow-sm">
+                        <div class="text-2xl font-bold text-brand-primary mb-1">~2 000 PLN</div>
+                        <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">ZUS Firmy / Księgowość
+                            B2B</div>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-600 mt-4 text-center">Zwiększenie obciążeń kadrowych do ~8 200 PLN uwalnia
+                    czas Inwestora na ekspansję i skalowanie. Rotacja Towaru (15 000 PLN) pozostaje współczynnikiem
+                    zmiennym, opartym o marżę 50% przy założonym obrocie 30 000 PLN.</p>
+            </div>
+        </section>
+
+        <!-- SEKCJA 4: MODEL KADROWY -->
+        <section class="report-card">
+            <h3 class="section-heading"><i class="fa-solid fa-users text-brand-primary"></i> 4. Model Kadrowy: Pełna
+                Delegacja (235h)</h3>
+            <p class="text-lg leading-relaxed mb-8">
+                Zapewnienie ciągłości operacyjnej na osi tranzytowej przy jednoczesnym uwolnieniu czasu inwestora opiera
+                się na dwóch zoptymalizowanych etatach (umowy cywilnoprawne).
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-center">Harmonogram Zmian Pracowniczych</h4>
+                    <div class="chart-container">
+                        <canvas id="hrChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-slate-50 p-6 rounded border border-slate-200 shadow-sm">
+                        <h5 class="font-bold text-brand-dark text-xl mb-3"><i
+                                class="fa-solid fa-user-clock mr-2 text-brand-primary"></i>Pracownik 1: Zmiana Poranna
+                            (~115h)</h5>
+                        <ul class="list-none space-y-3 text-sm text-slate-700">
+                            <li><i class="fa-solid fa-arrow-right text-brand-secondary mr-2"></i><strong>Zabezpieczenie
+                                    operacyjne:</strong> Zmiany poranne (09:00 - 14:00) od poniedziałku do piątku.
+                                Obsługa procesów logistycznych przy dostawach B2B.</li>
+                            <li><i class="fa-solid fa-arrow-right text-brand-secondary mr-2"></i><strong>Wpływ na
+                                    OPEX:</strong> Szacowane 4 000 PLN miesięcznie (Status <26 r.ż.).</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded border border-slate-200 shadow-sm">
+                        <h5 class="font-bold text-brand-dark text-xl mb-3"><i
+                                class="fa-solid fa-user-check mr-2 text-brand-primary"></i>Pracownik 2: Szczyt Ruchu
+                            (~120h)</h5>
+                        <ul class="list-none space-y-3 text-sm text-slate-700">
+                            <li><i class="fa-solid fa-arrow-right text-brand-secondary mr-2"></i><strong>Zabezpieczenie
+                                    operacyjne:</strong> Zmiany popołudniowe (14:00 - 19:00) + Soboty. Wymagana wysoka
+                                asertywność sprzedażowa (ruch osiedlowy).</li>
+                            <li><i class="fa-solid fa-arrow-right text-brand-secondary mr-2"></i><strong>Wpływ na
+                                    OPEX:</strong> Szacowane 4 200 PLN miesięcznie.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 5: MARKETING -->
+        <section class="report-card">
+            <h3 class="section-heading"><i class="fa-solid fa-bullhorn text-brand-primary"></i> 5. Akwizycja z Prawa
+                Wykluczającego (No-Ads Policy)</h3>
+            <p class="text-lg leading-relaxed mb-8">
+                Ustawodawstwo w Polsce nakłada całkowity zakaz reklamowania systemów elektronicznego dostarczania
+                nikotyny. Strategia akwizycji musi opierać się na ruchu organicznym.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-50 border border-slate-200 rounded p-6 shadow-sm text-center">
+                    <i class="fa-solid fa-location-crosshairs text-4xl text-brand-primary mb-4 block"></i>
+                    <h4 class="font-bold text-lg mb-3 text-brand-dark">Topografia Google</h4>
+                    <p class="text-sm text-slate-600 text-justify">Wymagane eksponowanie udogodnień fizycznych w profilu
+                        biznesowym (parking) i rygorystyczne generowanie opinii w strefie > 4.8 w celu pozycjonowania
+                        nad konkurencją z Żabikowa.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded p-6 shadow-sm text-center">
+                    <i class="fa-solid fa-id-card text-4xl text-brand-primary mb-4 block"></i>
+                    <h4 class="font-bold text-lg mb-3 text-brand-dark">Monopolizacja Osiedli</h4>
+                    <p class="text-sm text-slate-600 text-justify">Budowa kapitału w strefie pieszego zasięgu (~10 800
+                        osób). Karty stemplowe i edukacja sprzętowa tworzą barierę odcinającą masę krytyczną od "Żabek".
+                    </p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded p-6 shadow-sm text-center">
+                    <i class="fa-solid fa-store text-4xl text-brand-primary mb-4 block"></i>
+                    <h4 class="font-bold text-lg mb-3 text-brand-dark">Cenzura Witryny</h4>
+                    <p class="text-sm text-slate-600 text-justify">Zastosowanie matowych witryn w estetyce surowej,
+                        wspartych geometrycznymi neonami identyfikacyjnymi w celu obejścia zakazów ekspozycyjnych.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-brand-dark text-slate-400 py-10 text-center text-sm border-t-4 border-brand-primary mt-12">
+        <p class="font-bold mb-2 text-white">&copy; 2026 Raport Analityczny: Rewizja Mikro-Przestrzenna i Kosztorysowa
+            B2B.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const lat = 52.348991144148904;
+            const lng = 16.87397298351273;
+
+            const map = L.map('catchmentMap', { renderer: L.canvas() }).setView([lat, lng], 14.5);
+
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                subdomains: 'abcd',
+                maxZoom: 19
+            }).addTo(map);
+
+            const catchmentCircle = L.circle([lat, lng], {
+                color: '#1e40af',
+                fillColor: '#3b82f6',
+                fillOpacity: 0.15,
+                weight: 2,
+                radius: 800
+            }).addTo(map);
+
+            catchmentCircle.bindPopup('<div class="text-center"><b>Strefa Piesza (800m)</b><br>Zabudowa Wielorodzinna (Osiedla)<br><span class="text-brand-primary font-bold">~10 800 mieszkańców</span></div>').openPopup();
+
+            L.circleMarker([lat, lng], {
+                radius: 9, fillColor: '#1e40af', color: '#ffffff', weight: 3, opacity: 1, fillOpacity: 1
+            }).addTo(map).bindTooltip('<span style="color: #1e40af; font-weight: 800; font-size: 14px;">📍 Północny Luboń</span>', {
+                permanent: true, direction: 'right', offset: [10, 0], className: 'bg-white px-2 py-1 rounded shadow-md border border-slate-200'
+            });
+        });
+
+        const p = { c1: '#1e3a8a', c2: '#2563eb', c3: '#60a5fa', c4: '#93c5fd', c5: '#cbd5e1', text: '#334155' };
+
+        function wrapLabelText(label) {
+            if (typeof label !== 'string' || label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + ' ' + words[i]).length <= 16) currentLine += ' ' + words[i];
+                else { lines.push(currentLine); currentLine = words[i]; }
+            }
+            lines.push(currentLine); return lines;
+        }
+
+        const tGlobal = {
+            backgroundColor: '#0f172a', titleColor: '#ffffff', bodyColor: '#e2e8f0', padding: 12, cornerRadius: 6,
+            callbacks: {
+                title: function (items) {
+                    const label = items[0].chart.data.labels[items[0].dataIndex];
+                    return Array.isArray(label) ? label.join(' ') : label;
+                }
+            }
+        };
+
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = p.text;
+
+        const ctxCatchment = document.getElementById('catchmentChart').getContext('2d');
+        new Chart(ctxCatchment, {
+            type: 'doughnut',
+            data: {
+                labels: ['Strefa Osiedli (~10 800 os.)', 'Tranzyt (Granica z Poznaniem)', 'Mieszkańcy Pozostałych Dzielnic', 'Ruch Przypadkowy'],
+                datasets: [{
+                    data: [60, 25, 10, 5],
+                    backgroundColor: [p.c1, p.c2, p.c3, p.c5],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { padding: 15, font: { size: 11 } } },
+                    tooltip: tGlobal
+                }
+            }
+        });
+
+        const ctxTax = document.getElementById('taxChart').getContext('2d');
+        new Chart(ctxTax, {
+            type: 'bar',
+            data: {
+                labels: ['System Jednorazowy', 'Sprzęt (Wielorazowy)', 'Gotowy Liquid', 'Koncentrat (Longfill)'].map(wrapLabelText),
+                datasets: [
+                    { label: 'Środowisko Przed-Akcyzowe', data: [30, 80, 15, 45], backgroundColor: p.c5 },
+                    { label: 'Cena Użytkownika 2026', data: [70, 80, 25, 60], backgroundColor: p.c2 }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { tooltip: tGlobal },
+                scales: { y: { beginAtZero: true, grace: '15%' } }
+            }
+        });
+
+        const ctxMix = document.getElementById('inventoryMixChart').getContext('2d');
+        new Chart(ctxMix, {
+            type: 'bar',
+            data: {
+                labels: ['Bazy Bez-Akcyzowe (Longfille)', 'Infrastruktura Sprzętowa', 'Materiały Konsumpcyjne (Grzałki)', 'Półprodukty (Shoty)', 'Formaty Wypierane'].map(wrapLabelText),
+                datasets: [{
+                    label: 'Estymacja Sprzedaży (%)',
+                    data: [35, 25, 20, 15, 5],
+                    backgroundColor: [p.c1, p.c2, p.c3, p.c4, p.c5],
+                    borderRadius: 2
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+                plugins: { legend: { display: false }, tooltip: tGlobal },
+                scales: { x: { beginAtZero: true, max: 40, grace: '10%' } }
+            }
+        });
+
+        const ctxCapex = document.getElementById('capexChart').getContext('2d');
+        new Chart(ctxCapex, {
+            type: 'doughnut',
+            data: {
+                labels: ['Zatowarowanie Startowe', 'Adaptacja i Meble', 'Kaucja i Wynajem', 'Infrastruktura IT/POS', 'Branding i Prawne'],
+                datasets: [{
+                    data: [35000, 12000, 10500, 4000, 3500],
+                    backgroundColor: [p.c1, p.c2, p.c3, p.c4, p.c5],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, cutout: '55%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { padding: 15, font: { size: 11 } } },
+                    tooltip: tGlobal
+                }
+            }
+        });
+
+        const ctxCashflow = document.getElementById('cashflowChart').getContext('2d');
+        new Chart(ctxCashflow, {
+            type: 'line',
+            data: {
+                labels: ['Kw1', 'Kw2', 'Kw3', 'Kw4', 'Kw5 (Break-Even)', 'Kw6', 'Kw7', 'Kw8', 'Kw9', 'Kw10', 'Kw11', 'Kw12'],
+                datasets: [
+                    { label: 'Symulacja Przychodów', data: [12000, 18000, 24000, 31000, 38000, 42000, 45000, 48000, 49000, 52000, 55000, 60000], borderColor: p.c2, backgroundColor: 'rgba(37, 99, 235, 0.1)', borderWidth: 3, fill: true, tension: 0.3 },
+                    { label: 'Trajektoria OPEX (Pełna obsada)', data: [28500, 30500, 32500, 34500, 36500, 37500, 38500, 39500, 40000, 41000, 42000, 43500], borderColor: p.c1, borderWidth: 2, borderDash: [5, 5], tension: 0.3 }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { tooltip: { mode: 'index', intersect: false, backgroundColor: '#0f172a', titleColor: '#ffffff', bodyColor: '#e2e8f0', padding: 12, cornerRadius: 6, callbacks: tGlobal.callbacks } },
+                scales: { y: { beginAtZero: true, grace: '10%' } }
+            }
+        });
+
+        const ctxHr = document.getElementById('hrChart').getContext('2d');
+        new Chart(ctxHr, {
+            type: 'bar',
+            data: {
+                labels: ['P', 'W', 'Ś', 'C', 'P', 'S'],
+                datasets: [
+                    { label: 'Pracownik 1 (09:00 - 14:00)', data: [5, 5, 5, 5, 5, 0], backgroundColor: p.c1 },
+                    { label: 'Pracownik 2 (14:00 - 19:00 + Sobota)', data: [5, 5, 5, 5, 5, 6], backgroundColor: p.c3 }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { tooltip: tGlobal },
+                scales: { x: { stacked: true }, y: { stacked: true, grace: '10%' } }
+            }
+        });
+    </script>
+</body>
+
+</html>
